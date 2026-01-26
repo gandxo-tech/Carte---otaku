@@ -587,4 +587,62 @@ Une carte ? Non. Une relique d'un autre monde
 
       const citation = document.getElementById("citation").value.trim();
       const citationEl = document.getElementById("txtCitation");
-      if (citation)
+      if (citation) {
+        citationEl.style.display = "block";
+        citationEl.querySelector("span").textContent = citation;
+      } else {
+        citationEl.style.display = "none";
+      }
+
+      const carte = document.getElementById("carte");
+      carte.style.display = "block";
+      carte.style.animation = "none";
+      void carte.offsetWidth;
+      carte.style.animation = "fadeInScale 0.5s ease forwards";
+
+      // Afficher les boutons d'action
+      document.getElementById("actionButtons").style.display = "flex";
+
+      const file = document.getElementById("photo").files[0];
+      const image = document.getElementById("imagePreview");
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          image.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        image.src = "https://via.placeholder.com/150x170.png?text=Photo";
+      }
+
+      if(langue === 'ar') {
+        document.querySelector('.infos').style.textAlign = 'right';
+      } else {
+        document.querySelector('.infos').style.textAlign = 'left';
+      }
+    }
+
+    // NOUVELLE FONCTION: MODIFIER LA CARTE
+    function modifierCarte() {
+      // Récupérer les données de la carte actuelle
+      document.getElementById("nom").value = document.querySelector('[data-translate="nom"] span').textContent;
+      document.getElementById("prenom").value = document.querySelector('[data-translate="prenom"] span').textContent;
+      document.getElementById("perso").value = document.querySelector('[data-translate="perso"] span').textContent;
+      document.getElementById("anime").value = document.querySelector('[data-translate="anime"] span').textContent;
+      document.getElementById("type").value = document.querySelector('[data-translate="type"] span').textContent;
+      document.getElementById("rang").value = document.querySelector('[data-translate="rang"] span').textContent;
+      
+      const citationSpan = document.querySelector('[data-translate="citation"] span');
+      if (citationSpan) {
+        document.getElementById("citation").value = citationSpan.textContent;
+      }
+
+      // Scroll vers le formulaire
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+
+      // Mettre en surbrillance le formulaire
+      const form = document.getElementById('otakuForm');
+      form.style
