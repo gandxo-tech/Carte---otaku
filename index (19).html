@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="clckd" content="6f86be5a4cabd0d19dd6b8a81df1e3cc" />
+  <meta charset="UTF-8">
+  <title>Générateur de Carte Otaku</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+   :root { --accent: #00e6e6; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1a1a1a, #333333);
+      margin: 0;
+      padding: 20px;
+      color: #f0f0f0;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 42px;
+      color: var(--accent);
+      margin: 40px 0 20px;
+      text-shadow: 2px 2px 5px #000;
+      letter-spacing: 3px;
+    }
+    form {
+      background: #262626;
+      padding: 30px;
+      width: 360px;
+      margin: 0 auto 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px var(--accent);
+    }
+    form input, form select, form button {
+      width: 90%;
+      margin: 12px auto;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #3a3a3a;
+      color: #f0f0f0;
+      display: block;
+      box-sizing: border-box;
+    }
+    form input:focus, form select:focus { outline: 2px solid var(--accent); }
+    form button {
+      background: var(--accent);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    form button:hover { background: #00cccc; }
+
+    .carte {
+      position: relative;
+      width: 650px;
+      margin: 30px auto;
+      background: linear-gradient(145deg, #262626, #444);
+      background-position: center; /* Ajustez selon le besoin */
+      background-repeat: no-repeat;
+      background-size: conver;
+      image-rendering: crisp-edges;
+      border: 3px solid var(--accent);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px var(--accent);
+      font-size: 16px;
+      padding-bottom: 80px;
+      transition: all 0.3s ease-in-out;
+    }
+    .carte-header {
+  z-index: 1;
+  position: relative;
+  background: var(--accent);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  padding: 20px;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+    }
+    .carte-body {
+      display: flex;
+      padding: 20px;
+      align-items: center;
+    }
+  /* Animation d’apparition douce de la carte */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.carte {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  animation: fadeInScale 0.5s ease forwards;
+}
+    .carte-body img {
+      width: 150px;
+      height: 170px;
+      object-fit: cover;
+      object-position: center;
+      border: 3px solid var(--accent);
+      border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 0 10px var(--accent);
+      background: #222;
+      display: block;
+    }
+    .infos { text-align: left; }
+    .infos p {
+      margin: 8px 0;
+      font-size: 18px;
+    }
+    .infos p span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+  .pnb{
+    color: White;
+  }
+
+    .barcode {
+      position: absolute;
+      bottom: 90px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 1px 3px;
+      border-radius: 3px;
+      max-width: 80px;
+    }
+    .barcode img {
+      width: 30px;
+      height: 20px;
+      display: block;
+      object-fit: contain;
+    }
+    .carte-footer {
+      background: var(--accent);
+      color: #000;
+      text-align: center;
+      padding: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    #downloadBtn {
+      padding: 14px 28px;
+      font-size: 18px;
+      background-color: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 30px auto;
+      box-shadow: 0 0 15px var(--accent);
+      transition: background 0.3s;
+      display: block;
+    }
+    #downloadBtn:hover { background-color: #00cccc; }
+
+    /* Styles RTL */
+    [dir="rtl"] .infos {
+      text-align: right;
+    }
+    [dir="rtl"] .carte-body {
+      flex-direction: row-reverse;
+    }
+    [dir="rtl"] .carte-body img {
+      margin-right: 0;
+      margin-left: 20px;
+    }
+  </style>
+  <!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MYW96P6GKX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MYW96P6GKX');
+</script>
+</head>
+<body>
+  <h1>Créer ta carte d'identité Otaku avec GANDXO</h1>
+
+ <p>Notre générateur de carte Otaku a déjà attiré plus de 500 utilisateurs !
+Je suis disponible pour faire de la publicité (produits, services, chaînes, pages...) sur ce site.
+Intéressé ? Contactez-moi dès maintenant !
+   <ul>
+     <li>Compte Facebook : <a href="https://www.facebook.com/profile.php?id=100077566350367" target="_blank">Contact du créateur</a>.</li>
+     <li>Whatsapp: <a href="https://wa.me/qr/VSIIYLVPVFI4J1" target="_blank">Ecrire sur whatsapp</a></li>
+   </ul>
+   </p>
+  <p class="pnb"><strong>NB:</strong>Veuillez Rogner après avoir choisis la photo pas avant</p>
+  <form id="otakuForm">
+    <select id="langue" onchange="changerLangue()">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fil">Filipino</option>
+      <option value="mg">Malagasy</option>
+      <option value="ar">العربية</option>
+    </select>
+    <input type="text" id="nom" placeholder="Nom" required>
+    <input type="text" id="prenom" placeholder="Prénom" required>
+    <input type="text" id="perso" placeholder="Personnage préféré" required>
+    <input type="text" id="anime" placeholder="Animé préféré" required>
+    <select id="type">
+      <option>Shonen</option>
+      <option>Shojo</option>
+      <option>Isekai</option>
+      <option>Seinen</option>
+      <option>Ecchi</option>
+    </select>
+    <input type="text" id="rang" placeholder="Rang" required>
+    <input type="text" id="citation" placeholder="Citation préférée (facultatif)">
+    <input type="file" id="photo" accept="image/*">
+    <button type="button" onclick="rognerPhoto()">Rogner la photo</button>
+    <label for="couleur">Choisis ta couleur :</label>
+    <select id="couleur" onchange="changerCouleurCarte()">
+      <option value="#ff69b4">Rose</option>
+      <option value="#ff3c3c">Rouge</option>
+      <option value="#ffa500">Orange</option>
+      <option value="#ffff00">Jaune</option>
+      <option value="#00ff00">Vert</option>
+      <option value="#00ced1">Cyan</option>
+      <option value="#1e90ff">Bleu</option>
+      <option value="#8a2be2">Violet</option>
+      <option value="#ff1493">Fuchsia</option>
+     <option value="#808080">Gris</option>
+     <option value="#00bfff">Bleu ciel</option>
+     <option value="#ffb6c1">Rose clair</option>
+     <option value="#2e8b57">Vert foncé</option>
+     <option value="#c71585">Rose foncé</option>
+     <option value="#ffd700">Or</option>
+     <option value="#e6e6fa">Lavande</option>
+</select>
+    <label for="background">Choisis ton image de fond :</label>
+<select id="background" onchange="previewBackground()" aria-label="Choisir l'image de fond">
+  <option value="https://i.ibb.co/kgDFXrMj/dc4b1b59c88b0771e852053272733fb4-2.jpg">Obito</option>
+ <option value="https://i.ibb.co/xSr76swN/2d13cce96aeb501be89ae4f25eca35d8.jpg">Anime boy 2</option>
+  <option value="https://i.ibb.co/FL9hT47w/9f522e9da02a6d2f26ec4327bde3d28d-2.jpg">Luffy</option>
+  <option value="https://i.ibb.co/whb5Dw0n/a97b28b642f082dd10aa0aa46072828f-2.jpg">Sharingan 1</option>
+  <option value="https://i.ibb.co/6RhSRd31/047d1b99cd5a784fe5bb845793d78c9f-2.jpg">Dragon 1</option>
+  <option value="https://i.ibb.co/7NYJNcSn/e7d5aff48e7d1eec499ebcc5bfc85b74-2.jpg">Sharingan 2</option>
+  <option value="https://i.ibb.co/NnJmgSNQ/58f160fa8af9a9ce9bee60befb1b926d-2.jpg">Dragon 2</option>
+  <option value="https://i.ibb.co/k2M7pcMD/40ea9c34484ddc8969e1f3d17da621bd.jpg">Black Luffy</option>
+  <option value="https://i.ibb.co/q3S3JKh5/93c1e8653c6bb61d9455cd5721717cbd.jpg">Black yorishi</option>
+  <option value="https://i.ibb.co/5W1Xy8Y2/cecea15ee563e782b63a5340d24248d7.jpg">Sasuke black</option>
+  <option value="https://i.ibb.co/6cdsHnTN/b4d2b038563748bc7b5261209f716e2c.jpg">Zenitsu black</option>
+  <option value="https://i.ibb.co/MDX4HwR8/c0526ffff85d4d78c0c6eb128ee6ad38.jpg">Barbe blanche</option>
+  <option value="https://i.ibb.co/rKZRRkYX/IMG-20250618-WA0018.jpg">Zenitsu 2</option>
+  <option value="https://i.ibb.co/27Q5wCQS/5e75ef48e100d376243e7acb2365c208.jpg">Fond fleur japonais black</option>
+  <option value="https://i.ibb.co/YTBVVGKD/c9fd2f3d961a669b46e0c0ac0582dcd9.jpg">Fond soul eater black</option>
+  <option value="https://i.ibb.co/jxBS6Q0/269c29f550cd6361e6531a274034ac59.jpg">Bunny girl senpai</option>
+  <option value="https://i.ibb.co/JwvBBBq9/251c0a6433814ac09758c19e9168b519.jpg">Garou fond black</option>
+  <option value="https://i.ibb.co/NgGpDqJ7/822fa20c05e3048434cfbf122b4e90f1.jpg">Sung jinwoo</option>
+  <option value="https://i.ibb.co/twvqVB5w/IMG-20250618-WA0054.jpg">Satoru Gojo</option>
+  <option value="https://i.ibb.co/4RPDCJ56/IMG-20250618-WA0057.jpg">Girl Kawaii</option>
+  <option value="https://i.ibb.co/v67Qs7vt/IMG-20250618-WA0055.jpg">Solo leveling</option>
+  <option value="https://i.ibb.co/jPG7MKvh/IMG-20250618-WA0062.jpg">Satoru Gojo 2</option>
+  <option value="https://i.ibb.co/KpLYvGJd/IMG-20250618-WA0051.jpg">Girl fond 2</option>
+  <option value="https://i.ibb.co/B2CL1XL1/IMG-20250618-WA0061.jpg">Sukuna</option>
+  <option value="https://i.ibb.co/bYfqdpr/IMG-20250618-WA0059.jpg">Gojo 2</option>
+  <option value="https://i.ibb.co/TVX4Wz7/644501f2f4374d51dc5116e35c776f95.jpg">Kawaii fond</option>
+  <option value="https://i.ibb.co/qMnh06kP/b71f31eb609d3736b17a5826044275c3.jpg">Girl fond 3</option>
+  <option value="https://i.ibb.co/Mx3cb73R/336c57cf19f0b2162cbae754e053c205.jpg">Girl fond 4</option>
+  <option value="https://i.ibb.co/HDNsWpx9/26a2cc5025bf4f4506163b8b61606610.jpg">Kawaii fond 2</option>
+  <option value="https://i.ibb.co/FbnRNtCQ/6df0937df39ae77797cdb254f4f6979c.jpg">Kawaii fond 3</option>
+  <option value="default">Aucune (par défaut)</option>
+</select>
+    <button type="button" onclick="genererCarte()">Générer la carte 😍</button>
+  </form>
+
+  <div id="carte" class="carte" style="display: none;">
+    <div class="carte-header" data-translate="header">Carte d'identité Otaku</div>
+    <div class="carte-body">
+      <img id="imagePreview" src="https://via.placeholder.com/150x170.png?text=Photo" alt="Photo">
+      <div class="infos">
+        <p data-translate="nom">Nom : <span></span></p>
+        <p data-translate="prenom">Prénom : <span></span></p>
+        <p data-translate="perso">Personnage préféré : <span></span></p>
+        <p data-translate="anime">Animé préféré : <span></span></p>
+        <p data-translate="type">Type de manga : <span></span></p>
+        <p data-translate="rang">Rang : <span></span></p>
+        <p id="txtCitation" data-translate="citation" style="display: none;">Citation préférée : <span></span></p>
+      </div>
+    </div>
+    <div class="barcode">
+      <img src="https://bwipjs-api.metafloor.com/?bcid=code128&text=Otaku&includetext" alt="Code Barre">
+    </div>
+    <div class="carte-footer" data-translate="footer">
+Une carte ? Non. Une relique d’un autre monde
+    </div>
+  </div>
+
+  <button id="downloadBtn" onclick="telechargerCarte()">Télécharger la carte📥</button>
+
+<!-- ✅ POPUP HTML -->
+<div id="fb-popup" style="display:none; position:fixed; bottom:20px; right:20px; background:#fff; color:#000; padding:15px; border-radius:12px; box-shadow:0 0 15px rgba(0,0,0,0.2); z-index:9999; font-family:sans-serif; max-width:300px;">
+  <strong>🔥 Hey otaku !</strong><br>
+  Abonne-toi au compte Facebook du créateur pour le soutenir 👇<br>
+  <a href="https://www.facebook.com/exau.ce.706852" target="_blank" style="color:#1877F2; font-weight:bold; text-decoration:none;">👉 Suis-nous sur Facebook</a>
+  <br><br>
+  <button onclick="closePopup()" style="margin-top:10px; padding:6px 12px; border:none; background:#444; color:#fff; border-radius:8px; cursor:pointer;">Fermer</button>
+</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- Social Bar Adsterra -->
+<script src="https://pl28567449.effectivegatecpm.com/66/d3/96/66d396ecea6914d558bdea9d8c16a714.js"></script>
+  <script>
+    const traductions = {
+      fr: {
+        header: "Carte d'identité Otaku",
+        nom: "Nom :",
+        prenom: "Prénom :",
+        perso: "Personnage préféré :",
+        anime: "Animé préféré :",
+        type: "Type de manga :",
+        rang: "Rang :",
+        citation: "Citation préférée :",
+        footer: "Ni rêve, ni illusion. Juste toi et l’univers infini des animés."
+      },
+      en: {
+        header: "Otaku ID Card",
+        nom: "Last Name :",
+        prenom: "First Name :",
+        perso: "Favorite Character :",
+        anime: "Favorite Anime :",
+        type: "Manga Type :",
+        rang: "Rank :",
+        citation: "Favorite Quote :",
+        footer: "No dream, no illusion. Just you and the infinite anime universe."
+      },
+      es: {
+        header: "Tarjeta de Identidad Otaku",
+        nom: "Apellido :",
+        prenom: "Nombre :",
+        perso: "Personaje Favorito :",
+        anime: "Anime Favorito :",
+        type: "Tipo de Manga :",
+        rang: "Rango :",
+        citation: "Cita Favorita :",
+        footer: "Ni sueño, ni ilusión. Solo tú y el universo infinito del anime."
+      },
+      fil: {
+        header: "Otaku ID Card",
+        nom: "Pangalan :",
+        prenom: "Pangalan sa Gitna :",
+        perso: "Paboritong Tauhan :",
+        anime: "Paboritong Anime :",
+        type: "Uri ng Manga :",
+        rang: "Ranggo :",
+        citation: "Paboritong Quote :",
+        footer: "Walang pangarap, walang ilusyon. Ikaw at ang walang hanggang mundo ng anime."
+      },
+      mg: {
+        header: "Karapanondro Otaku",
+        nom: "Anarana :",
+        prenom: "Anarana fanampiny :",
+        perso: "Tantara tianao :",
+        anime: "Anime tianao :",
+        type: "Karazana Manga :",
+        rang: "Laharana :",
+        citation: "Ohatra tianao :",
+        footer: "Tsy nofy, tsy fitaka. Hianao sy ny anime rehetra."
+      },
+      ar: {
+        header: "بطاقة هوية أوتاكو",
+        nom: "الاسم العائلي :",
+        prenom: "الاسم الأول :",
+        perso: "الشخصية المفضلة :",
+        anime: "الأنمي المفضل :",
+        type: "نوع المانجا :",
+        rang: "الرتبة :",
+        citation: "الاقتباس المفضل :",
+        footer: "لا حلم ولا وهم. فقط أنت والكون اللامتناهي للأنمي."
+      }
+    };
+
+    function changerLangue() {
+      const langue = document.getElementById('langue').value;
+      const elements = document.querySelectorAll('[data-translate]');
+
+      elements.forEach(el => {
+        const key = el.getAttribute('data-translate');
+        el.childNodes[0].textContent = traductions[langue][key];
+      });
+
+      document.getElementById('citation').placeholder = traductions[langue].citation.replace(' :', '') + ' (facultatif)';
+
+      const carte = document.getElementById('carte');
+      if(langue === 'ar') {
+        carte.style.direction = 'rtl';
+        document.querySelector('.infos').style.textAlign = 'right';
+      } else {
+        carte.style.direction = 'ltr';
+        document.querySelector('.infos').style.textAlign = 'left';
+      }
+    }
+
+    function genererCarte() {
+      const langue = document.getElementById('langue').value;
+
+      document.querySelector('[data-translate="nom"] span').textContent = document.getElementById("nom").value;
+      document.querySelector('[data-translate="prenom"] span').textContent = document.getElementById("prenom").value;
+      document.querySelector('[data-translate="perso"] span').textContent = document.getElementById("perso").value;
+      document.querySelector('[data-translate="anime"] span').textContent = document.getElementById("anime").value;
+      document.querySelector('[data-translate="type"] span').textContent = document.getElementById("type").value;
+      document.querySelector('[data-translate="rang"] span').textContent = document.getElementById("rang").value;
+
+      const citation = document.getElementById("citation").value.trim();
+      const citationEl = document.getElementById("txtCitation");
+      if (citation) {
+        citationEl.style.display = "block";
+        citationEl.querySelector("span").textContent = citation;
+      } else {
+        citationEl.style.display = "none";
+      }
+
+      const carte = document.getElementById("carte");
+      carte.style.display = "block";
+      carte.style.animation = "none";
+      void carte.offsetWidth;
+      carte.style.animation = "fadeInScale 0.5s ease forwards";
+
+      const file = document.getElementById("photo").files[0];
+      const image = document.getElementById("imagePreview");
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          image.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        image.src = "https://via.placeholder.com/150x170.png?text=Photo";
+      }
+
+      if(langue === 'ar') {
+        document.querySelector('.infos').style.textAlign = 'right';
+      } else {
+        document.querySelector('.infos').style.textAlign = 'left';
+      }
+    }
+
+    function telechargerCarte() {
+      const carte = document.getElementById("carte");
+      window.scrollTo(0, carte.offsetTop - 100);
+
+      html2canvas(carte, {
+        useCORS: true,
+        allowTaint: false,
+        scale: 2,
+        backgroundColor: null
+      }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "carte_otaku.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }).catch(error => {
+        alert("Erreur lors de la capture : " + error);
+      });
+    }
+
+    function changerCouleurCarte() {
+      const couleur = document.getElementById("couleur").value;
+      document.documentElement.style.setProperty("--accent", couleur);
+    }
+function previewBackground() {
+  const background = document.getElementById("background").value;
+  const carte = document.getElementById("carte");
+  if (background === "default") {
+    carte.style.background = "linear-gradient(145deg, #262626, #444)";
+    carte.style.backgroundImage = "none";
+  } else {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onerror = () => {
+      alert("Erreur : L'image de fond n'a pas pu être chargée.");
+      carte.style.backgroundImage = "none";
+    };
+    img.onload = () => {
+      carte.style.background = "none";
+      carte.style.backgroundImage = `url("${background}")`;
+      carte.style.backgroundSize = "cover";
+      carte.style.backgroundPosition = "center";
+    };
+    img.src = background;
+  }
+}
+    function rognerPhoto() {
+      const input = document.getElementById("photo");
+      const image = document.getElementById("imagePreview");
+
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const size = Math.min(img.width, img.height);
+            const sx = (img.width - size) / 2;
+            const sy = (img.height - size) / 2;
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 150;
+            canvas.height = 170;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, sx, sy, size, size, 0, 0, 150, 170);
+
+            image.src = canvas.toDataURL("image/png");
+          };
+          img.src = e.target.result;
+        };
+                reader.readAsDataURL(input.files[0]);
+      } else {
+        alert("Veuillez d'abord choisir une photo.");
+      }
+    }
+  </script>
+<div id="ebook-notif" style="
+    position: center;
+    bottom: 20px;
+    right: 20px;
+    background: #fff;
+    color: #000;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    padding: 16px 20px;
+    z-index: 9999;
+    display: none;
+    font-family: sans-serif;
+    width: 280px;
+    animation: fadeIn 0.5s ease-in-out;
+">
+    <span onclick="this.parentElement.style.display='none'" 
+          style="position: absolute; top: 8px; right: 12px; cursor: pointer;">✖</span>
+    <strong>📘 Nouveau !</strong><br>
+    Le créateur de ce site a lancé un eBook pour créer ton premier site web !<br><br>
+    <a href="https://osxzfvga.mychariow.com" target="_blank" 
+       style="color: #1a73e8; font-weight: bold;">Découvre-le ici</a>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<script>
+  window.addEventListener('load', function() {
+    const notif = document.getElementById('ebook-notif');
+    notif.style.display = 'block';
+
+    // Auto-disparition après 15 secondes
+    setTimeout(() => {
+      notif.style.display = 'none';
+    }, 15000);
+  });
+</script>
+<!-- ========================== -->
+<!-- BANNIÈRE NATIVE ADSTERRA -->
+<div class="pub-native">
+  <script async="async" data-cfasync="false" src="https://pl28565775.effectivegatecpm.com/7c714853dfdb0ba235ed09b15a7eb014/invoke.js"></script>
+  <div id="container-7c714853dfdb0ba235ed09b15a7eb014"></div>
+</div>
+
+<style>
+  /* Centrer la bannière et ajouter un peu d'espace autour */
+  .pub-native {
+    text-align: center;
+    margin: 20px auto;
+  }
+
+  /* Assurer que le body ait assez de padding en bas pour mobile */
+  body {
+    padding-bottom: 120px; /* ajuste si nécessaire */
+  }
+</style>
+  <p>© 2025 GANDXO. Tous droits réservés.</p>
+</html>
