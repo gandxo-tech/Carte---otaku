@@ -838,4 +838,25 @@ function generateCard() {
   const kd = document.getElementById('kd').value;
   const matches = document.getElementById('matches').value;
   const wins = document.getElementById('wins').value;
-  const weapon = docu
+  const weapon = document.getElementById('weapon').value;
+  const mode = document.getElementById('mode').value;
+  const guild = document.getElementById('guild').value;
+  const colorTheme = document.getElementById('colorTheme').value;
+
+  if (!pseudo || !uid || !niveau || !kd || !matches || !wins || !weapon || !guild) {
+    alert('❌ Remplis tous les champs !');
+    return;
+  }
+
+  // Mettre à jour les infos
+  document.getElementById('playerName').textContent = pseudo;
+  document.getElementById('playerUid').textContent = `UID: ${uid}`;
+  document.getElementById('statNiveau').textContent = niveau;
+  document.getElementById('statKd').textContent = kd;
+  document.getElementById('statMatches').textContent = matches;
+  document.getElementById('statWins').textContent = wins;
+  document.getElementById('statWeapon').textContent = weapon;
+  document.getElementById('statMode').textContent = mode;
+  document.getElementById('statGuild').textContent = guild;
+
+  //
