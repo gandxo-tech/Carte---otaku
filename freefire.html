@@ -1,1 +1,841 @@
-5
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de Carte Free Fire - ULTRA PREMIUM</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ff-orange: #FF4500;
+  --ff-blue: #00F0FF;
+  --ff-purple: #9D00FF;
+  --ff-gold: #FFD700;
+  --ff-red: #FF0055;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f23 100%);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Particules d'arrière-plan animées */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--ff-blue);
+  border-radius: 50%;
+  animation: float 8s infinite;
+  box-shadow: 0 0 10px var(--ff-blue);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Titre ULTRA STYLÉ */
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  text-align: center;
+  margin: 40px 0 20px;
+  background: linear-gradient(90deg, var(--ff-orange), var(--ff-red), var(--ff-purple), var(--ff-blue));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+  text-shadow: 0 0 30px rgba(255, 69, 0, 0.5);
+  letter-spacing: 3px;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Formulaire STYLÉ */
+.form-container {
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 69, 0, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  box-shadow: 0 0 50px rgba(255, 69, 0, 0.2), inset 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .form-container {
+    padding: 25px;
+    max-width: 95%;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  color: var(--ff-blue);
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 2px solid rgba(255, 69, 0, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-family: 'Rajdhani', sans-serif;
+  transition: all 0.3s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--ff-orange);
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+}
+
+.btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 2px;
+}
+
+.btn-generate {
+  background: linear-gradient(135deg, var(--ff-orange), var(--ff-red));
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+  margin-top: 20px;
+}
+
+.btn-generate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(255, 69, 0, 0.8);
+}
+
+.btn-generate::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-generate:hover::before {
+  left: 100%;
+}
+
+/* CARTE FREE FIRE ULTRA PREMIUM */
+.card-wrapper {
+  display: none;
+  perspective: 1000px;
+  margin: 50px auto;
+}
+
+.ff-card {
+  position: relative;
+  width: 800px;
+  max-width: 95%;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(15, 15, 35, 0.95));
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 50px var(--ff-orange);
+  animation: cardAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border: 3px solid var(--ff-orange);
+}
+
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotateY(90deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .ff-card {
+    width: 95%;
+  }
+}
+
+/* Effet de feu animé sur les bords */
+.fire-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.fire-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(90deg, var(--ff-orange), var(--ff-red), var(--ff-purple), var(--ff-blue), var(--ff-orange));
+  background-size: 400% 400%;
+  border-radius: 25px;
+  animation: fireFlow 3s linear infinite;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+@keyframes fireFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+/* Header de la carte avec rang */
+.card-header {
+  position: relative;
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(255, 69, 0, 0.3), rgba(157, 0, 255, 0.3));
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--ff-orange);
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .card-header {
+    padding: 20px;
+  }
+}
+
+.rank-badge {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, var(--ff-gold), #FFA500);
+  border-radius: 50px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 0 0 30px var(--ff-gold);
+  animation: pulse 2s ease-in-out infinite;
+  letter-spacing: 2px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 30px var(--ff-gold); }
+  50% { transform: scale(1.05); box-shadow: 0 0 50px var(--ff-gold); }
+}
+
+@media (max-width: 768px) {
+  .rank-badge {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+}
+
+/* Corps de la carte */
+.card-body {
+  display: flex;
+  padding: 30px;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .card-body {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+  }
+}
+
+/* Photo avec effet RGB animé */
+.player-photo-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.player-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 4px solid var(--ff-orange);
+  box-shadow: 0 0 40px var(--ff-orange);
+  animation: photoGlow 2s ease-in-out infinite;
+}
+
+@keyframes photoGlow {
+  0%, 100% { 
+    box-shadow: 0 0 40px var(--ff-orange), 0 0 60px var(--ff-orange);
+  }
+  50% { 
+    box-shadow: 0 0 60px var(--ff-red), 0 0 80px var(--ff-red);
+  }
+}
+
+@media (max-width: 768px) {
+  .player-photo {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+.player-photo::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: linear-gradient(45deg, var(--ff-orange), var(--ff-red), var(--ff-purple), var(--ff-blue));
+  background-size: 400% 400%;
+  border-radius: 20px;
+  z-index: -1;
+  animation: rgbBorder 3s linear infinite;
+}
+
+@keyframes rgbBorder {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+/* Infos du joueur */
+.player-info {
+  flex: 1;
+}
+
+.player-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--ff-orange);
+  margin-bottom: 5px;
+  text-shadow: 0 0 20px var(--ff-orange);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .player-name {
+    font-size: 28px;
+    text-align: center;
+  }
+}
+
+.player-uid {
+  font-size: 18px;
+  color: var(--ff-blue);
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .player-uid {
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .stat-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.stat-item {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 12px;
+  border-left: 4px solid var(--ff-orange);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+
+.stat-item:hover {
+  transform: translateX(5px);
+  border-left-color: var(--ff-blue);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--ff-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+  .stat-value {
+    font-size: 20px;
+  }
+}
+
+/* Barres de progression animées */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ff-orange), var(--ff-red));
+  border-radius: 10px;
+  animation: fillBar 1.5s ease-out;
+  box-shadow: 0 0 10px var(--ff-orange);
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+}
+
+/* Footer avec barcode UID */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(26, 26, 46, 0.8));
+  border-top: 2px solid var(--ff-orange);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .card-footer {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+}
+
+.footer-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  color: var(--ff-blue);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .footer-text {
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+.barcode-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+}
+
+.barcode-container img {
+  display: block;
+  height: 50px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .barcode-container img {
+    height: 40px;
+  }
+}
+
+/* Boutons d'action */
+.action-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 30px auto;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+    width: 95%;
+  }
+}
+
+.btn-action {
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+  .btn-action {
+    width: 100%;
+  }
+}
+
+.btn-modify {
+  background: linear-gradient(135deg, #FFA500, #FF8C00);
+  color: #000;
+}
+
+.btn-modify:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255, 165, 0, 0.6);
+}
+
+.btn-new {
+  background: linear-gradient(135deg, #00FF00, #00CC00);
+  color: #000;
+}
+
+.btn-new:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 255, 0, 0.6);
+}
+
+.btn-download {
+  background: linear-gradient(135deg, var(--ff-blue), var(--ff-purple));
+  color: #fff;
+}
+
+.btn-download:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.6);
+}
+
+/* Styles de rang spécifiques */
+.rank-bronze { background: linear-gradient(135deg, #CD7F32, #A0522D); }
+.rank-silver { background: linear-gradient(135deg, #C0C0C0, #A8A8A8); }
+.rank-gold { background: linear-gradient(135deg, #FFD700, #FFA500); }
+.rank-platinum { background: linear-gradient(135deg, #E5E4E2, #B0C4DE); }
+.rank-diamond { background: linear-gradient(135deg, #00FFFF, #0080FF); }
+.rank-heroic { background: linear-gradient(135deg, #9D00FF, #6A0DAD); }
+.rank-grandmaster { background: linear-gradient(135deg, #FF0000, #FF4500, #FFD700); animation: grandmasterGlow 2s ease-in-out infinite; }
+
+@keyframes grandmasterGlow {
+  0%, 100% { box-shadow: 0 0 30px #FFD700, 0 0 60px #FF4500; }
+  50% { box-shadow: 0 0 50px #FF0000, 0 0 80px #FFD700; }
+}
+
+/* Effet holographique sur la carte */
+.holographic {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  background-size: 200% 200%;
+  animation: holographicShine 3s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 25px;
+}
+
+@keyframes holographicShine {
+  0% { background-position: -100% -100%; }
+  100% { background-position: 100% 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particules animées -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <h1>🔥 FREE FIRE CARD GENERATOR 🔥</h1>
+
+  <!-- Formulaire -->
+  <div class="form-container">
+    <div class="form-group">
+      <label>👤 Pseudo</label>
+      <input type="text" id="pseudo" placeholder="Ton pseudo Free Fire" required>
+    </div>
+
+    <div class="form-group">
+      <label>🆔 UID</label>
+      <input type="text" id="uid" placeholder="Ton UID" required maxlength="12">
+    </div>
+
+    <div class="form-group">
+      <label>⚡ Niveau</label>
+      <input type="number" id="niveau" placeholder="1-100" min="1" max="100" required>
+    </div>
+
+    <div class="form-group">
+      <label>🏆 Rang</label>
+      <select id="rang">
+        <option value="Bronze">Bronze</option>
+        <option value="Silver">Silver</option>
+        <option value="Gold">Gold</option>
+        <option value="Platinum">Platinum</option>
+        <option value="Diamond">Diamond</option>
+        <option value="Heroic">Heroic</option>
+        <option value="Grand Master">Grand Master</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>💀 K/D Ratio</label>
+      <input type="text" id="kd" placeholder="Ex: 3.45" required>
+    </div>
+
+    <div class="form-group">
+      <label>🎮 Matches Joués</label>
+      <input type="number" id="matches" placeholder="Nombre de matches" required>
+    </div>
+
+    <div class="form-group">
+      <label>👑 Victoires (Booyah)</label>
+      <input type="number" id="wins" placeholder="Nombre de victoires" required>
+    </div>
+
+    <div class="form-group">
+      <label>🔫 Arme Préférée</label>
+      <input type="text" id="weapon" placeholder="Ex: AWM, M1014, MP40" required>
+    </div>
+
+    <div class="form-group">
+      <label>🎯 Mode Préféré</label>
+      <select id="mode">
+        <option value="Battle Royale">Battle Royale</option>
+        <option value="Clash Squad">Clash Squad</option>
+        <option value="Lone Wolf">Lone Wolf</option>
+        <option value="Rush Hour">Rush Hour</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>👥 Guild/Clan</label>
+      <input type="text" id="guild" placeholder="Nom de ton clan" required>
+    </div>
+
+    <div class="form-group">
+      <label>📸 Photo de Profil</label>
+      <input type="file" id="photo" accept="image/*">
+    </div>
+
+    <div class="form-group">
+      <label>🎨 Couleur Thème</label>
+      <select id="colorTheme">
+        <option value="orange">🔥 Orange (Classic)</option>
+        <option value="blue">💎 Bleu Cyan</option>
+        <option value="purple">👑 Violet Royal</option>
+        <option value="gold">⭐ Or Premium</option>
+        <option value="red">⚡ Rouge Laser</option>
+        <option value="green">🍀 Vert Émeraude</option>
+      </select>
+    </div>
+
+    <button class="btn btn-generate" onclick="generateCard()">🔥 GÉNÉRER MA CARTE 🔥</button>
+  </div>
+
+  <!-- Carte Free Fire -->
+  <div class="card-wrapper" id="cardWrapper">
+    <div class="ff-card" id="ffCard">
+      <div class="fire-border"></div>
+      <div class="holographic"></div>
+      
+      <div class="card-header">
+        <div class="rank-badge" id="rankBadge">BRONZE</div>
+      </div>
+
+      <div class="card-body">
+        <div class="player-photo-wrapper">
+          <img id="playerPhoto" src="https://via.placeholder.com/200x200/FF4500/FFFFFF?text=FF" alt="Player" class="player-photo">
+        </div>
+
+        <div class="player-info">
+          <div class="player-name" id="playerName">PLAYER_NAME</div>
+          <div class="player-uid" id="playerUid">UID: 000000000000</div>
+
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-label">⚡ Niveau</div>
+              <div class="stat-value" id="statNiveau">1</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressNiveau" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">💀 K/D Ratio</div>
+              <div class="stat-value" id="statKd">0.00</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">🎮 Matches</div>
+              <div class="stat-value" id="statMatches">0</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">👑 Victoires</div>
+              <div class="stat-value" id="statWins">0</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressWins" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">🔫 Arme</div>
+              <div class="stat-value" id="statWeapon">AWM</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">🎯 Mode</div>
+              <div class="stat-value" id="statMode">BR</div>
+            </div>
+          </div>
+
+          <div class="stat-item" style="margin-top: 15px;">
+            <div class="stat-label">👥 Guild/Clan</div>
+            <div class="stat-value" id="statGuild">NO GUILD</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-text">⚡ SURVIVOR ⚡</div>
+        <div class="barcode-container">
+          <img id="barcodeImg" src="https://bwipjs-api.metafloor.com/?bcid=code128&text=000000000000&includetext&height=10" alt="UID Barcode">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons d'action -->
+  <div class="action-buttons" id="actionButtons" style="display: none;">
+    <button class="btn-action btn-modify" onclick="modifyCard()">✏️ MODIFIER</button>
+    <button class="btn-action btn-new" onclick="newCard()">🆕 NOUVELLE CARTE</button>
+    <button class="btn-action btn-download" onclick="downloadCard()">📥 TÉLÉCHARGER</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// Générer des particules animées
+function createParticles() {
+  const particles = document.getElementById('particles');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 8 + 's';
+    particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    particles.appendChild(particle);
+  }
+}
+createParticles();
+
+// Couleurs par thème
+const themeColors = {
+  orange: '#FF4500',
+  blue: '#00F0FF',
+  purple: '#9D00FF',
+  gold: '#FFD700',
+  red: '#FF0055',
+  green: '#00FF7F'
+};
+
+// Générer la carte
+function generateCard() {
+  const pseudo = document.getElementById('pseudo').value;
+  const uid = document.getElementById('uid').value;
+  const niveau = document.getElementById('niveau').value;
+  const rang = document.getElementById('rang').value;
+  const kd = document.getElementById('kd').value;
+  const matches = document.getElementById('matches').value;
+  const wins = document.getElementById('wins').value;
+  const weapon = docu
