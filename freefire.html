@@ -859,4 +859,136 @@ function generateCard() {
   document.getElementById('statMode').textContent = mode;
   document.getElementById('statGuild').textContent = guild;
 
-  //
+  // Mettre à jour le rang
+  const rankBadge = document.getElementById('rankBadge');
+  rankBadge.textContent = rang.toUpperCase();
+  rankBadge.className = 'rank-badge rank-' + rang.toLowerCase().replace(' ', '');
+
+  // Mettre à jour le barcode avec l'UID
+  document.getElementById('barcodeImg').src = `https://bwipjs-api.metafloor.com/?bcid=code128&text=${uid}&includetext&height=10`;
+
+  // Barres de progression
+  const niveauProgress = (niveau / 100) * 100;
+  const winsProgress = (wins / matches) * 100;
+  document.getElementById('progressNiveau').style.width = niveauProgress + '%';
+  document.getElementById('progressWins').style.width = winsProgress + '%';
+
+  // Photo
+  const photoFile = document.getElementById('photo').files[0];
+  if (photoFile) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('playerPhoto').src = e.target.result;
+    };
+    reader.readAsDataURL(photoFile);
+  }
+
+  // Appliquer le thème de couleur
+  const color = themeColors[colorTheme];
+  document.documentElement.style.setProperty('--ff-orange', color);
+
+  // Afficher la carte avec animation
+  document.getElementById('cardWrapper').style.display = 'block';
+  document.getElementById('actionButtons').style.display = 'flex';
+
+  // Scroll vers la carte
+  setTimeout(() => {
+    document.getElementById('cardWrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+// Modifier la carte
+function modifyCard() {
+  const pseudo = document.getElementById('playerName').textContent;
+  const uid = document.getElementById('playerUid').textContent.replace('UID: ', '');
+  const niveau = document.getElementById('statNiveau').textContent;
+  const kd = document.getElementById('statKd').textContent;
+  const matches = document.getElementById('statMatches').textContent;
+  const wins = document.getElementById('statWins').textContent;
+  const weapon = document.getElementById('statWeapon').textContent;
+  const mode = document.getElementById('statMode').textContent;
+  const guild = document.getElementById('statGuild').textContent;
+
+  document.getElementById('pseudo').value = pseudo;
+  document.getElementById('uid').value = uid;
+  document.getElementById('niveau').value = niveau;
+  document.getElementById('kd').value = kd;
+  document.getElementById('matches').value = matches;
+  document.getElementById('wins').value = wins;
+  document.getElementById('weapon').value = weapon;
+  document.getElementById('mode').value = mode;
+  document.getElementById('guild').value = guild;
+
+  // Scroll vers le formulaire
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Effet visuel sur le formulaire
+  const form = document.querySelector('.form-container');
+  form.style.boxShadow = '0 0 80px rgba(255, 69, 0, 0.8)';
+  setTimeout(() => {
+    form.style.boxShadow = '0 0 50px rgba(255, 69, 0, 0.2), inset 0 0 30px rgba(0, 240, 255, 0.1)';
+  }, 1000);
+}
+
+// Nouvelle carte
+function newCard() {
+  // Réinitialiser tous les champs
+  document.getElementById('pseudo').value = '';
+  document.getElementById('uid').value = '';
+  document.getElementById('niveau').value = '';
+  document.getElementById('rang').value = 'Bronze';
+  document.getElementById('kd').value = '';
+  document.getElementById('matches').value = '';
+  document.getElementById('wins').value = '';
+  document.getElementById('weapon').value = '';
+  document.getElementById('mode').value = 'Battle Royale';
+  document.getElementById('guild').value = '';
+  document.getElementById('photo').value = '';
+  document.getElementById('colorTheme').value = 'orange';
+
+  // Réinitialiser la couleur
+  document.documentElement.style.setProperty('--ff-orange', '#FF4500');
+
+  // Cacher la carte
+  document.getElementById('cardWrapper').style.display = 'none';
+  document.getElementById('actionButtons').style.display = 'none';
+
+  // Scroll vers le haut
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Animation du formulaire
+  const form = document.querySelector('.form-container');
+  form.style.transform = 'scale(1.03)';
+  setTimeout(() => {
+    form.style.transform = 'scale(1)';
+  }, 300);
+}
+
+// Télécharger la carte
+function downloadCard() {
+  const card = document.getElementById('ffCard');
+  
+  // Scroll vers la carte
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  setTimeout(() => {
+    html2canvas(card, {
+      useCORS: true,
+      allowTaint: false,
+      scale: 2,
+      backgroundColor: null
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'freefire_card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }).catch(error => {
+      alert('❌ Erreur lors du téléchargement : ' + error);
+    });
+  }, 500);
+}
+</script>
+
+</body>
+</html>
+ 
