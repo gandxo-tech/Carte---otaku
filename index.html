@@ -645,4 +645,122 @@ Une carte ? Non. Une relique d'un autre monde
 
       // Mettre en surbrillance le formulaire
       const form = document.getElementById('otakuForm');
-      form.style
+      form.style.boxShadow = '0 0 40px var(--accent)';
+setTimeout(() => {
+form.style.boxShadow = '0 0 20px var(--accent)';
+}, 1000);
+}
+// NOUVELLE FONCTION: NOUVELLE CARTE
+function nouvelleCarte() {
+  // Réinitialiser le formulaire
+  document.getElementById("nom").value = "";
+  document.getElementById("prenom").value = "";
+  document.getElementById("perso").value = "";
+  document.getElementById("anime").value = "";
+  document.getElementById("type").value = "Shonen";
+  document.getElementById("rang").value = "";
+  document.getElementById("citation").value = "";
+  document.getElementById("photo").value = "";
+  document.getElementById("couleur").value = "#ff69b4";
+  document.getElementById("background").value = "https://i.ibb.co/kgDFXrMj/dc4b1b59c88b0771e852053272733fb4-2.jpg";
+  
+  // Réinitialiser la couleur
+  document.documentElement.style.setProperty("--accent", "#00e6e6");
+  
+  // Cacher la carte et les boutons
+  document.getElementById("carte").style.display = "none";
+  document.getElementById("actionButtons").style.display = "none";
+
+  // Scroll vers le formulaire
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  // Animation du formulaire
+  const form = document.getElementById('otakuForm');
+  form.style.transform = 'scale(1.02)';
+  setTimeout(() => {
+    form.style.transform = 'scale(1)';
+  }, 300);
+}
+
+function telechargerCarte() {
+  const carte = document.getElementById("carte");
+  window.scrollTo(0, carte.offsetTop - 100);
+
+  html2canvas(carte, {
+    useCORS: true,
+    allowTaint: false,
+    scale: 2,
+    backgroundColor: null
+  }).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "carte_otaku.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }).catch(error => {
+    alert("Erreur lors de la capture : " + error);
+  });
+}
+
+function changerCouleurCarte() {
+  const couleur = document.getElementById("couleur").value;
+  document.documentElement.style.setProperty("--accent", couleur);
+}
+
+function previewBackground() {
+  const background = document.getElementById("background").value;
+  const carte = document.getElementById("carte");
+  if (background === "default") {
+    carte.style.background = "linear-gradient(145deg, #262626, #444)";
+    carte.style.backgroundImage = "none";
+  } else {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onerror = () => {
+      alert("Erreur : L'image de fond n'a pas pu être chargée.");
+      carte.style.backgroundImage = "none";
+    };
+    img.onload = () => {
+      carte.style.background = "none";
+      carte.style.backgroundImage = `url("${background}")`;
+      carte.style.backgroundSize = "cover";
+      carte.style.backgroundPosition = "center";
+    };
+    img.src = background;
+  }
+}
+
+function rognerPhoto() {
+  const input = document.getElementById("photo");
+  const image = document.getElementById("imagePreview");
+
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const img = new Image();
+      img.onload = function () {
+        const size = Math.min(img.width, img.height);
+        const sx = (img.width - size) / 2;
+        const sy = (img.height - size) / 2;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 150;
+        canvas.height = 170;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, sx, sy, size, size, 0, 0, 150, 170);
+
+        image.src = canvas.toDataURL("image/png");
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  } else {
+    alert("Veuillez d'abord choisir une photo.");
+  }
+}
+
+function closePopup() {
+  document.getElementById('fb-popup').style.display = 'none';
+}
