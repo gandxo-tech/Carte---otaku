@@ -38,4 +38,13 @@
     <path d="M0 570h1200M0 612h1200M0 665h1200M0 720h1200" stroke-opacity=".16"/>
   </g>
   <rect y="519" width="1200" height="2.5" fill="#00e5ff" opacity=".55"/>
+  <!-- enseignes au néon -->
+  <g opacity=".55" filter="blur(6px)">
+    <rect x="466" y="342" width="12" height="140" fill="#ff2d95"/>
+    <rect x="884" y="296" width="146" height="12" fill="#00e5ff"/>
+    <circle cx="1006" cy="196" r="46" fill="none" stroke="#ff2d95" stroke-width="8"/>
+  </g>
+  <rect x="466" y="342" width="12" height="140" fill="#ff5fb0" opacity=".95"/>
+  <rect x="884" y="296" width="146" height="12" fill="#5cf0ff" opacity=".95"/>
+  <circle cx="1006" cy="196" r="46" fill="none" stroke="#ff5fb0" stroke-width="7" opacity=".92"/>
 </svg>

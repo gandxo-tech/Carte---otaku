@@ -337,11 +337,12 @@ const LIFETIME_CODE_HASHES = [
     text-align: left;
     overflow: hidden;
     isolation: isolate;
-    border-radius: 1.5em;
-    border: 1px solid var(--accent-60);
+    border-radius: 1.85em;
+    border: 1px solid rgba(255, 255, 255, .16);
     box-shadow:
-      0 1.4em 3em rgba(0, 0, 0, .6),
-      0 0 2.4em var(--accent-22);
+      0 1.6em 3.2em rgba(0, 0, 0, .55),
+      0 0 2.6em var(--accent-18),
+      inset 0 1px 0 rgba(255, 255, 255, .07);
     background: #0b0b12;
     display: flex;
     flex-direction: column;
@@ -369,14 +370,14 @@ const LIFETIME_CODE_HASHES = [
     transition: background-image .2s;
   }
   .carte-amb {
-    position: absolute; inset: 0; z-index: 1; opacity: .68;
+    position: absolute; inset: 0; z-index: 1; opacity: .32;
     background-position: center; background-size: 150px; background-repeat: repeat;
   }
   .carte-veil {
     position: absolute; inset: 0; z-index: 1;
     background:
-      linear-gradient(90deg, rgba(4, 5, 10, .28) 0%, rgba(4, 5, 10, .72) 42%, rgba(4, 5, 10, .9) 100%),
-      linear-gradient(180deg, rgba(4, 5, 10, .66) 0%, rgba(4, 5, 10, .3) 42%, rgba(4, 5, 10, .82) 100%);
+      linear-gradient(90deg, rgba(4, 5, 10, .1) 0%, rgba(4, 5, 10, .58) 40%, rgba(4, 5, 10, .8) 100%),
+      linear-gradient(180deg, rgba(4, 5, 10, .5) 0%, rgba(4, 5, 10, .12) 44%, rgba(4, 5, 10, .62) 100%);
   }
   .carte-sticker {
     position: absolute; z-index: 5; width: 3.1em; height: 3.1em;
@@ -393,8 +394,8 @@ const LIFETIME_CODE_HASHES = [
     position: relative; z-index: 3;
     display: flex; align-items: center; gap: .8em;
     padding: .68em 1.05em .62em;
-    background: linear-gradient(90deg, rgba(7, 8, 13, .95), rgba(7, 8, 13, .72));
-    border-bottom: 2px solid var(--accent);
+    background: linear-gradient(90deg, rgba(7, 8, 13, .94), rgba(7, 8, 13, .58));
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
   }
   .crest {
     flex: 0 0 auto; width: 1.8em; height: 2em; display: block;
@@ -438,7 +439,7 @@ const LIFETIME_CODE_HASHES = [
   }
   .avatar {
     position: relative; flex: 1 1 auto; min-height: 0;
-    border-radius: .55em; overflow: hidden;
+    border-radius: .85em; overflow: hidden;
     border: 1px solid rgba(255, 255, 255, .5);
     background: #14141f;
     box-shadow:
@@ -470,21 +471,24 @@ const LIFETIME_CODE_HASHES = [
 
   .carte-info { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .carte-name {
-    margin: 0 0 .45em; padding-bottom: .32em;
-    border-bottom: 2px solid var(--accent);
+    margin: 0 0 .55em; padding: 0;
     font-family: 'Poppins', sans-serif; font-weight: 700;
-    font-size: 1.32em; line-height: 1.06; letter-spacing: .01em;
-    text-transform: uppercase;
+    font-size: 1.42em; line-height: 1.08; letter-spacing: -.005em;
     text-shadow: 0 .1em .45em rgba(0, 0, 0, .8);
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden; overflow-wrap: anywhere;
+  }
+  .carte-name::after {
+    content: ""; display: block; width: 2.2em; height: .13em; margin-top: .32em;
+    border-radius: 99px; background: var(--accent);
+    box-shadow: 0 0 .5em var(--accent-70);
   }
 
   .rows { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
   .row {
     display: grid; grid-template-columns: 5.8em minmax(0, 1fr); gap: .6em;
-    align-items: baseline; margin: 0; padding: .3em 0;
-    border-bottom: 1px solid rgba(255, 255, 255, .16);
+    align-items: baseline; margin: 0; padding: .36em 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .14);
   }
   .row-k {
     font-size: .48em; letter-spacing: .2em; text-transform: uppercase;
@@ -517,9 +521,10 @@ const LIFETIME_CODE_HASHES = [
 
   .carte-quote {
     position: relative; z-index: 3;
-    margin: .5em 0 0; padding: .05em 0 .05em .65em;
-    border-left: 2px solid var(--accent);
-    font-size: .58em; font-style: italic; line-height: 1.35;
+    margin: .55em 0 0; padding: .4em .65em;
+    border-left: 2px solid var(--accent); border-radius: .45em;
+    background: rgba(255, 255, 255, .05);
+    font-size: .58em; font-style: italic; line-height: 1.4;
     color: rgba(255, 255, 255, .92);
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden;
@@ -546,7 +551,7 @@ const LIFETIME_CODE_HASHES = [
     position: relative; z-index: 3;
     display: flex; align-items: center; justify-content: space-between; gap: 1em;
     padding: .62em 1.05em .66em;
-    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-top: 1px solid rgba(255, 255, 255, .1);
     background: rgba(6, 7, 12, .66);
   }
   .carte-brand {
@@ -575,6 +580,53 @@ const LIFETIME_CODE_HASHES = [
   /* ---------- Zone de téléchargement ---------- */
   .stage-actions { display: grid; gap: 10px; margin-top: 20px; }
   .stage-actions p { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* ---------- Carte en grand (petit écran) ---------- */
+  #zoomUI { display: none; }
+  body.zoom { overflow: hidden; }
+  body.zoom #zoomUI { display: block; }
+  body.zoom .carte-wrap {
+    position: fixed; inset: 0; z-index: 200; max-width: none;
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 62px 12px 40px; overflow: auto;
+    background: #05050a; direction: ltr;
+    touch-action: pinch-zoom;
+  }
+  body.zoom { --zoom-w: min(1000px, max(600px, calc(100vw - 24px))); }
+  @media (orientation: landscape) {
+    body.zoom { --zoom-w: min(1000px, calc(100vw - 24px), calc((100vh - 72px) * 1.535)); }
+    body.zoom .carte-wrap { padding: 52px 12px 12px; }
+  }
+  body.zoom .carte-wrap .carte {
+    flex: 0 0 auto;
+    margin: 0 auto;
+    width: var(--zoom-w);
+    font-size: calc(var(--zoom-w) / 41.25);
+  }
+  [dir="rtl"] body.zoom .carte { direction: rtl; }
+  .zoom-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 210;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; background: linear-gradient(rgba(4, 5, 10, .96), rgba(4, 5, 10, .6));
+  }
+  .zoom-bar strong {
+    font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent-text);
+  }
+  .zoom-bar button {
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 8px 14px; border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .08); color: #fff;
+  }
+  .zoom-bar button:hover { border-color: var(--accent); color: var(--accent-text); }
+  .zoom-hint {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 210; margin: 0;
+    padding: 8px 16px 10px; font-size: 12px; text-align: center;
+    color: rgba(255, 255, 255, .68); background: linear-gradient(transparent, rgba(4, 5, 10, .92));
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .zoom-hint { display: none; }
+  }
 
   /* ---------- Accès à vie ---------- */
   .lifetime {
@@ -743,8 +795,12 @@ const LIFETIME_CODE_HASHES = [
           <input type="text" id="rang" name="rang" required maxlength="28" data-i18n-ph="phRang" placeholder="Special Grade">
         </label>
 
+        <div class="field">
+          <label class="lbl" for="citationChoix" data-i18n="citPick">Choisis une citation</label>
+          <select id="citationChoix"></select>
+        </div>
         <label class="field" for="citation">
-          <span class="lbl" data-i18n="labelCitation">Citation (facultatif)</span>
+          <span class="lbl" data-i18n="citOwnLabel">Ma citation (facultatif)</span>
           <input type="text" id="citation" name="citation" maxlength="90" data-i18n-ph="phCitation" placeholder="Je suis le plus fort parce que je le veux.">
         </label>
 
@@ -859,6 +915,7 @@ const LIFETIME_CODE_HASHES = [
       </div>
 
       <div class="stage-actions">
+        <button type="button" class="btn btn-ghost btn-block" id="zoomOpen" data-i18n="zoomOpen">Voir la carte en grand</button>
         <button type="button" class="btn btn-accent btn-block" id="downloadBtn" disabled data-i18n="download">Télécharger en PNG</button>
         <p data-i18n="downloadHint">Image nette, sans filigrane. Parfait pour une story.</p>
       </div>
@@ -898,6 +955,15 @@ const LIFETIME_CODE_HASHES = [
       </div>
     </div>
   </section>
+
+  <!-- Carte en grand : la même carte, agrandie, sans copie -->
+  <div id="zoomUI">
+    <div class="zoom-bar">
+      <strong data-i18n="zoomTitle">Ta carte en grand</strong>
+      <button type="button" id="zoomClose" data-i18n="zoomClose">Fermer</button>
+    </div>
+    <p class="zoom-hint" data-i18n="zoomHint">Tourne ton téléphone pour voir toute la carte, ou fais glisser.</p>
+  </div>
 
   <!-- Emplacement publicitaire : colle ton code ici. Vide, il reste invisible. -->
   <div class="pub-slot" id="pubSlot"></div>
@@ -942,12 +1008,14 @@ const TRAD = {
     labelPrenom: "Prénom", labelNom: "Nom", labelPerso: "Personnage préféré",
     labelAnime: "Animé préféré", labelType: "Type", labelRang: "Rang ou titre",
     labelCitation: "Citation (facultatif)",
+    citPick: "Choisis une citation", citNone: "Aucune citation", citOwn: "J'écris la mienne", citOwnLabel: "Ma citation (facultatif)",
+    citations: ["Ni rêve, ni illusion : juste l'univers des animés.", "Je regarde pour comprendre, pas pour oublier.", "Le meilleur épisode, c'est le prochain."],
     labelLien: "Lien réseau social (facultatif)", phLien: "https://instagram.com/toncompte",
     qrHint: "Le code QR de la carte renvoie vers ce lien. Laisse vide pour l'enlever.",
+    lienBad: "Lien non reconnu. Écris une adresse complète ou un nom de compte. Le code QR reste absent.",
     phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
     phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
     phCitation: "Je suis le plus fort parce que je le veux.",
-    statsTitle: "Statistiques", force: "Force", esprit: "Esprit", style: "Style",
     labelPhoto: "Ta photo", crop: "Rogner la photo",
     cropHint: "Le cadrage est gardé. Tu peux le refaire avant de générer.",
     labelColor: "Couleur", labelBg: "Fond de carte",
@@ -959,13 +1027,14 @@ const TRAD = {
     photoCredit: "Photos : Unsplash",
     generate: "Générer ma carte", reset: "Tout effacer",
     download: "Télécharger en PNG", downloadHint: "Image nette, sans filigrane. Parfait pour une story.",
+    zoomOpen: "Voir la carte en grand", zoomTitle: "Ta carte en grand", zoomClose: "Fermer",
+    zoomHint: "Tourne ton téléphone pour voir toute la carte, ou fais glisser.",
     cardTag: "Carte Otaku", cardSub: "Identité de fan · GANDXO", cardFoot: "Carte d'identité otaku", avatarLabel: "Otaku",
     rowRang: "Rang", sigLabel: "Signature", rowNom: "Nom", rowPrenom: "Prénom",
     cardSlogan: "Ni rêve, ni illusion. Juste toi et l'univers infini des animés.",
     ambTitle: "Ambiance", ambAuto: "Auto (d'après l'animé)", ambNone: "Aucune",
     ambHint: "Le fond de la page et de la carte suivent ton animé.",
     ambLocked: "Les ambiances font partie de l'accès à vie.",
-    shortForce: "FOR", shortEsprit: "ESP", shortStyle: "CHA",
     cPerso: "Personnage", cAnime: "Animé",
     lifetimeKicker: "Accès à vie",
     lifetimeTitle: "Débloque les fonds premium",
@@ -997,12 +1066,14 @@ const TRAD = {
     labelPrenom: "First name", labelNom: "Last name", labelPerso: "Favorite character",
     labelAnime: "Favorite anime", labelType: "Type", labelRang: "Rank or title",
     labelCitation: "Quote (optional)",
+    citPick: "Pick a quote", citNone: "No quote", citOwn: "I write my own", citOwnLabel: "My quote (optional)",
+    citations: ["No dream, no illusion: just the anime universe.", "I watch to understand, not to escape.", "The best episode is the next one."],
     labelLien: "Social link (optional)", phLien: "https://instagram.com/yourhandle",
     qrHint: "The card QR code opens this link. Leave it empty to remove the code.",
+    lienBad: "Link not recognised. Write a full address or an account name. The QR code stays off.",
     phPrenom: "Light", phNom: "Yagami", phPerso: "Gojo Satoru",
     phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
     phCitation: "I am the strongest because I want to be.",
-    statsTitle: "Stats", force: "Power", esprit: "Spirit", style: "Style",
     labelPhoto: "Your photo", crop: "Crop the photo",
     cropHint: "The crop is kept. You can redo it before generating.",
     labelColor: "Color", labelBg: "Card background",
@@ -1014,13 +1085,14 @@ const TRAD = {
     photoCredit: "Photos: Unsplash",
     generate: "Generate my card", reset: "Clear all",
     download: "Download PNG", downloadHint: "Sharp image, no watermark. Great for a story.",
+    zoomOpen: "See the card bigger", zoomTitle: "Your card, bigger", zoomClose: "Close",
+    zoomHint: "Turn your phone to see the whole card, or drag it.",
     cardTag: "Otaku Card", cardSub: "Fan identity · GANDXO", cardFoot: "Otaku ID card", avatarLabel: "Otaku",
     rowRang: "Rank", sigLabel: "Signature", rowNom: "Last name", rowPrenom: "First name",
     cardSlogan: "No dream, no illusion. Just you and the infinite anime universe.",
     ambTitle: "Ambience", ambAuto: "Auto (from the anime)", ambNone: "None",
     ambHint: "The page and card background follow your anime.",
     ambLocked: "Ambiences are part of lifetime access.",
-    shortForce: "PWR", shortEsprit: "SPR", shortStyle: "STY",
     cPerso: "Character", cAnime: "Anime",
     lifetimeKicker: "Lifetime access",
     lifetimeTitle: "Unlock premium backgrounds",
@@ -1036,7 +1108,6 @@ const TRAD = {
     lifetimeUnlock: "Activate",
     lifetimeNote: "Chariow sends the code after payment. It is saved in this browser.",
     footerText: "Made by GANDXO. Free otaku card generator.",
-    footerFb: "Creator's Facebook", footerWa: "WhatsApp",
     footerFb: "Creator's Facebook", footerWa: "WhatsApp", labelLang: "Language",
     errRequired: "Fill in every required field.", errPhoto: "Choose a photo first.",
     errLoad: "Could not load the export tool. Check your connection.",
@@ -1053,12 +1124,14 @@ const TRAD = {
     labelPrenom: "Nombre", labelNom: "Apellido", labelPerso: "Personaje favorito",
     labelAnime: "Anime favorito", labelType: "Tipo", labelRang: "Rango o título",
     labelCitation: "Frase (opcional)",
+    citPick: "Elige una frase", citNone: "Sin frase", citOwn: "Escribo la mía", citOwnLabel: "Mi frase (opcional)",
+    citations: ["Ni sueño ni ilusión: solo el universo del anime.", "Veo para entender, no para escapar.", "El mejor episodio es el siguiente."],
     labelLien: "Enlace social (opcional)", phLien: "https://instagram.com/tucuenta",
     qrHint: "El código QR de la tarjeta abre este enlace. Déjalo vacío para quitarlo.",
+    lienBad: "Enlace no reconocido. Escribe una dirección completa o un nombre de cuenta. El QR no aparece.",
     phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
     phAnime: "Jujutsu Kaisen", phRang: "Grado especial",
     phCitation: "Soy el más fuerte porque quiero serlo.",
-    statsTitle: "Estadísticas", force: "Fuerza", esprit: "Espíritu", style: "Estilo",
     labelPhoto: "Tu foto", crop: "Recortar la foto",
     cropHint: "El recorte se guarda. Puedes rehacerlo antes de generar.",
     labelColor: "Color", labelBg: "Fondo de la tarjeta",
@@ -1070,13 +1143,14 @@ const TRAD = {
     photoCredit: "Fotos: Unsplash",
     generate: "Generar mi tarjeta", reset: "Borrar todo",
     download: "Descargar en PNG", downloadHint: "Imagen nítida, sin marca de agua. Ideal para una historia.",
+    zoomOpen: "Ver la tarjeta en grande", zoomTitle: "Tu tarjeta en grande", zoomClose: "Cerrar",
+    zoomHint: "Gira el teléfono para ver toda la tarjeta, o arrástrala.",
     cardTag: "Tarjeta Otaku", cardSub: "Identidad de fan · GANDXO", cardFoot: "Tarjeta de identidad otaku", avatarLabel: "Otaku",
     rowRang: "Rango", sigLabel: "Firma", rowNom: "Apellido", rowPrenom: "Nombre",
     cardSlogan: "Ni sueño, ni ilusión. Solo tú y el universo infinito del anime.",
     ambTitle: "Ambiente", ambAuto: "Auto (según el anime)", ambNone: "Ninguno",
     ambHint: "El fondo de la página y de la tarjeta siguen tu anime.",
     ambLocked: "Los ambientes son parte del acceso de por vida.",
-    shortForce: "FUE", shortEsprit: "ESP", shortStyle: "EST",
     cPerso: "Personaje", cAnime: "Anime",
     lifetimeKicker: "Acceso de por vida",
     lifetimeTitle: "Desbloquea los fondos premium",
@@ -1107,13 +1181,15 @@ const TRAD = {
     formTitle: "Iyong card",
     labelPrenom: "Pangalan", labelNom: "Apelyido", labelPerso: "Paboritong tauhan",
     labelAnime: "Paboritong anime", labelType: "Uri", labelRang: "Ranggo o titulo",
-    labelCitation: "Quote (opsyonal)",
+    labelCitation: "Sipi (opsyonal)",
+    citPick: "Pumili ng sipi", citNone: "Walang sipi", citOwn: "Ako ang magsusulat", citOwnLabel: "Aking sipi (opsyonal)",
+    citations: ["Walang pangarap, walang ilusyon: mundo lang ng anime.", "Nanood ako para umintindi, hindi para tumakas.", "Ang pinakamagandang episode ay ang susunod."],
     labelLien: "Link ng social media (opsyonal)", phLien: "https://instagram.com/accountmo",
     qrHint: "Binubuksan ng QR code ng card ang link na ito. Iwanang blangko para alisin ito.",
+    lienBad: "Hindi kilala ang link. Isulat ang buong address o pangalan ng account. Wala ang QR code.",
     phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
     phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
     phCitation: "Pinakamalakas ako dahil gusto ko.",
-    statsTitle: "Stats", force: "Lakas", esprit: "Isip", style: "Estilo",
     labelPhoto: "Iyong larawan", crop: "I-crop ang larawan",
     cropHint: "Naitatabi ang crop. Puwede mong gawin muli bago mag-generate.",
     labelColor: "Kulay", labelBg: "Background ng card",
@@ -1125,13 +1201,14 @@ const TRAD = {
     photoCredit: "Mga larawan: Unsplash",
     generate: "I-generate ang card", reset: "Burahin lahat",
     download: "I-download sa PNG", downloadHint: "Matalas na larawan, walang watermark. Bagay sa story.",
+    zoomOpen: "Tingnan ang card nang malaki", zoomTitle: "Ang card mo, malaki", zoomClose: "Isara",
+    zoomHint: "Iikot ang telepono para makita ang buong card, o i-drag.",
     cardTag: "Otaku Card", cardSub: "Pagkakakilanlan ng fan · GANDXO", cardFoot: "Otaku ID card", avatarLabel: "Otaku",
     rowRang: "Ranggo", sigLabel: "Lagda", rowNom: "Apelyido", rowPrenom: "Pangalan",
     cardSlogan: "Walang pangarap, walang ilusyon. Ikaw at ang walang hanggang mundo ng anime.",
     ambTitle: "Ambiance", ambAuto: "Auto (base sa anime)", ambNone: "Wala",
     ambHint: "Sumusunod sa anime mo ang background ng page at card.",
     ambLocked: "Kasama sa lifetime access ang ambiance.",
-    shortForce: "LAK", shortEsprit: "ISP", shortStyle: "EST",
     cPerso: "Tauhan", cAnime: "Anime",
     lifetimeKicker: "Lifetime access",
     lifetimeTitle: "I-unlock ang premium backgrounds",
@@ -1160,15 +1237,17 @@ const TRAD = {
     heroTitle: "Ny karatra otaku anao, ao anatin'ny 1 minitra",
     heroSub: "Fenoy ny taratasy, safidio ny ambadika, avoahy ary alaivo amin'ny PNG ny karatrao. Vonona ho an'ny WhatsApp sy Instagram.",
     formTitle: "Ny karatrao",
-    labelPrenom: "Anarana", labelNom: "Fisandratana", labelPerso: "Tantara tianao",
+    labelPrenom: "Anarana", labelNom: "Anarana fianakaviana", labelPerso: "Olona tianao",
     labelAnime: "Anime tianao", labelType: "Karazana", labelRang: "Laharana na anarana",
     labelCitation: "Teny (tsy voatery)",
+    citPick: "Safidio ny teny", citNone: "Tsy misy teny", citOwn: "Izaho no manoratra", citOwnLabel: "Ny teny ko (tsy voatery)",
+    citations: ["Tsy nofy, tsy fitaka: ny tontolon'ny anime ihany.", "Mijery aho hahazo fa tsy handositra.", "Ny fizarana tsara indrindra no manaraka."],
     labelLien: "Rohy sosialy (tsy voatery)", phLien: "https://instagram.com/kaontinao",
     qrHint: "Mamoha ity rohy ity ny kaody QR ao amin'ny karatra. Avelao foana raha tsy tianao.",
+    lienBad: "Tsy fantatra ny rohy. Manorata adiresy feno na anaran'ny kaonty. Tsy misy kaody QR.",
     phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
     phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
     phCitation: "Izaho no matanjaka indrindra satria tiako.",
-    statsTitle: "Antontanisa", force: "Hery", esprit: "Saina", style: "Fomba",
     labelPhoto: "Ny sarinao", crop: "Hetezo ny sary",
     cropHint: "Voatahiry ny fanetezana. Afaka manao indray ianao alohan'ny famoahana.",
     labelColor: "Loko", labelBg: "Ambadiky ny karatra",
@@ -1180,14 +1259,15 @@ const TRAD = {
     photoCredit: "Sary: Unsplash",
     generate: "Avoahy ny karatra", reset: "Fafao daholo",
     download: "Alaivo PNG", downloadHint: "Sary maranitra, tsy misy marika. Tsara ho story.",
+    zoomOpen: "Jereo lehibe ny karatra", zoomTitle: "Ny karatrao, lehibe", zoomClose: "Hidio",
+    zoomHint: "Avereno ny telefaonina hahitanao ny karatra manontolo, na tarito.",
     cardTag: "Karatra Otaku", cardSub: "Maha-olona mpankafy · GANDXO", cardFoot: "Karapanondro otaku", avatarLabel: "Otaku",
-    rowRang: "Laharana", sigLabel: "Sonia", rowNom: "Fisandratana", rowPrenom: "Anarana",
+    rowRang: "Laharana", sigLabel: "Sonia", rowNom: "Anarana fianakaviana", rowPrenom: "Anarana",
     cardSlogan: "Tsy nofy, tsy fitaka. Hianao sy ny anime rehetra.",
     ambTitle: "Ambiance", ambAuto: "Auto (araka ny anime)", ambNone: "Tsy misy",
     ambHint: "Manaraka ny anime ny ambadiky ny pejy sy ny karatra.",
     ambLocked: "Anisan'ny fidirana mandritra ny fiainana ny ambiance.",
-    shortForce: "HER", shortEsprit: "SAI", shortStyle: "FOM",
-    cPerso: "Tantara", cAnime: "Anime",
+    cPerso: "Olona", cAnime: "Anime",
     lifetimeKicker: "Fidirana mandritra ny fiainana",
     lifetimeTitle: "Vohay ny ambadika premium",
     lifetimeLead: "Fandoavana indray mandeha. Tsy misy abonnement. Mijanona misokatra ao amin'ny navigateur.",
@@ -1218,12 +1298,14 @@ const TRAD = {
     labelPrenom: "الاسم الأول", labelNom: "اسم العائلة", labelPerso: "الشخصية المفضلة",
     labelAnime: "الأنمي المفضل", labelType: "النوع", labelRang: "الرتبة أو اللقب",
     labelCitation: "اقتباس (اختياري)",
+    citPick: "اختر اقتباسًا", citNone: "بدون اقتباس", citOwn: "أكتب اقتباسي", citOwnLabel: "اقتباسي (اختياري)",
+    citations: ["لا حلم ولا وهم: عالم الأنمي فقط.", "أشاهد لأفهم لا لأهرب.", "أفضل حلقة هي التالية."],
     labelLien: "رابط شبكة اجتماعية (اختياري)", phLien: "https://instagram.com/hisabak",
     qrHint: "يفتح رمز QR على البطاقة هذا الرابط. اتركه فارغًا لإزالته.",
+    lienBad: "الرابط غير معروف. اكتب عنوانًا كاملًا أو اسم حساب. لا يظهر رمز QR.",
     phPrenom: "إكسوسي", phNom: "أوباغيدي", phPerso: "غوجو ساتورو",
     phAnime: "جوجوتسو كايسن", phRang: "الدرجة الخاصة",
     phCitation: "أنا الأقوى لأنني أريد ذلك.",
-    statsTitle: "الإحصاءات", force: "القوة", esprit: "الروح", style: "الأسلوب",
     labelPhoto: "صورتك", crop: "قص الصورة",
     cropHint: "يُحفظ القص. يمكنك إعادته قبل الإنشاء.",
     labelColor: "اللون", labelBg: "خلفية البطاقة",
@@ -1235,13 +1317,14 @@ const TRAD = {
     photoCredit: "الصور: Unsplash",
     generate: "أنشئ بطاقتي", reset: "امسح الكل",
     download: "نزّل بصيغة PNG", downloadHint: "صورة واضحة بدون علامة مائية. مناسبة للستوري.",
+    zoomOpen: "شاهد البطاقة بحجم أكبر", zoomTitle: "بطاقتك بحجم أكبر", zoomClose: "إغلاق",
+    zoomHint: "أدر هاتفك لترى البطاقة كاملة، أو اسحبها.",
     cardTag: "بطاقة أوتاكو", cardSub: "هوية المعجب · GANDXO", cardFoot: "بطاقة هوية أوتاكو", avatarLabel: "أوتاكو",
     rowRang: "الرتبة", sigLabel: "التوقيع", rowNom: "اسم العائلة", rowPrenom: "الاسم الأول",
     cardSlogan: "لا حلم ولا وهم. فقط أنت والكون اللامتناهي للأنمي.",
     ambTitle: "الأجواء", ambAuto: "تلقائي (حسب الأنمي)", ambNone: "بدون",
     ambHint: "خلفية الصفحة والبطاقة تتبع الأنمي.",
     ambLocked: "الأجواء جزء من الوصول مدى الحياة.",
-    shortForce: "قوة", shortEsprit: "روح", shortStyle: "أسلوب",
     cPerso: "الشخصية", cAnime: "الأنمي",
     lifetimeKicker: "وصول مدى الحياة",
     lifetimeTitle: "افتح الخلفيات المميزة",
@@ -1406,6 +1489,30 @@ const state = {
 /* ============ LANGUE ============ */
 function t(key) { return (TRAD[state.lang] && TRAD[state.lang][key]) || TRAD.fr[key] || key; }
 
+/* ============ CITATIONS ============ */
+function rendreCitations(relire) {
+  const sel = $("#citationChoix");
+  if (!sel) return;
+  const d = TRAD[state.lang] || TRAD.fr;
+  const avant = relire ? sel.value : "";
+  sel.innerHTML = "";
+  const none = document.createElement("option");
+  none.value = ""; none.textContent = d.citNone;
+  sel.appendChild(none);
+  (d.citations || []).forEach((txt, i) => {
+    const o = document.createElement("option");
+    o.value = String(i); o.textContent = "« " + txt + " »";
+    sel.appendChild(o);
+  });
+  const own = document.createElement("option");
+  own.value = "own"; own.textContent = d.citOwn;
+  sel.appendChild(own);
+  if (avant) sel.value = avant;
+  if (avant && avant !== "own" && (d.citations || [])[Number(avant)]) {
+    $("#citation").value = d.citations[Number(avant)];
+  }
+}
+
 function appliquerLangue(lang) {
   state.lang = TRAD[lang] ? lang : "fr";
   const d = TRAD[state.lang];
@@ -1428,6 +1535,7 @@ function appliquerLangue(lang) {
   rendreFonds();
   rendreStickers();
   rendreAmbiances();
+  rendreCitations(true);
   marquerCouleur();
   appliquerAmbiance();
 }
@@ -1807,10 +1915,16 @@ function fermerCrop() {
 function lireLien(brut) {
   const v = String(brut || "").trim();
   if (!v) return "";
-  if (/^https?:\/\//i.test(v)) return v;
-  if (/^[\w-]+(\.[\w-]+)+/.test(v)) return "https://" + v;
+  if (/^https?:\/\//i.test(v)) {
+    try { new URL(v); return v; } catch (err) { return ""; }
+  }
+  if (/^[\w-]+(\.[\w-]+)+/.test(v)) {
+    try { new URL("https://" + v); return "https://" + v; } catch (err) { return ""; }
+  }
   // un simple nom de compte : on suppose Instagram
-  return "https://instagram.com/" + v.replace(/^@/, "");
+  const pseudo = v.replace(/^@/, "");
+  if (/^[\w.]{2,40}$/.test(pseudo)) return "https://instagram.com/" + pseudo;
+  return "";   // lien incompréhensible : pas de QR, la carte reste propre
 }
 
 function dessinerQR(lien) {
@@ -1903,9 +2017,11 @@ function genererCarte(e) {
   rendreStickers();
   dessinerSticker();
 
-  const lien = lireLien($("#lien").value);
+  const brutLien = $("#lien").value.trim();
+  const lien = lireLien(brutLien);
   state.lien = lien;
   dessinerQR(lien);
+  if (brutLien && !lien) montrerNotice(t("lienBad"), true);
 
   const carte = $("#carte");
   carte.dataset.empty = "0";
@@ -1985,6 +2101,18 @@ async function telecharger() {
   }
 }
 
+/* ============ CARTE EN GRAND ============ */
+function ouvrirZoom() {
+  document.body.classList.add("zoom");
+  $("#zoomClose").focus();
+}
+
+function fermerZoom() {
+  document.body.classList.remove("zoom");
+  const b = $("#zoomOpen");
+  if (b) b.focus();
+}
+
 /* ============ INIT ============ */
 function init() {
   // année
@@ -2052,12 +2180,27 @@ function init() {
   // Formulaire
   $("#otakuForm").addEventListener("submit", genererCarte);
 
+  // Citation : modèle prêt ou texte libre
+  $("#citationChoix").addEventListener("change", () => {
+    const v = $("#citationChoix").value;
+    const inp = $("#citation");
+    const d = TRAD[state.lang] || TRAD.fr;
+    if (v === "own") { inp.value = ""; inp.focus(); }
+    else if (v === "") { inp.value = ""; }
+    else { inp.value = (d.citations || [])[Number(v)] || ""; }
+  });
+
   // Le code QR suit le lien dès que la carte est générée
   $("#lien").addEventListener("input", () => {
     state.lien = lireLien($("#lien").value);
     if (state.generated) dessinerQR(state.lien);
   });
   $("#downloadBtn").addEventListener("click", telecharger);
+  $("#zoomOpen").addEventListener("click", ouvrirZoom);
+  $("#zoomClose").addEventListener("click", fermerZoom);
+  $(".carte-wrap").addEventListener("click", (e) => {
+    if (document.body.classList.contains("zoom") && e.target === e.currentTarget) fermerZoom();
+  });
 
   $("#resetBtn").addEventListener("click", () => {
     $("#otakuForm").reset();
@@ -2146,6 +2289,7 @@ function init() {
   // Accessibilité : fermer la fenêtre de recadrage avec Échap
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && $("#cropModal").classList.contains("open")) fermerCrop();
+    else if (ev.key === "Escape" && document.body.classList.contains("zoom")) fermerZoom();
   });
 }
 
