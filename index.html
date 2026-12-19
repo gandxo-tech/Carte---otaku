@@ -1,218 +1,688 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="clckd" content="6f86be5a4cabd0d19dd6b8a81df1e3cc" />
-  <meta charset="UTF-8">
-  <title>Générateur de Carte Otaku</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-   :root { --accent: #00e6e6; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #1a1a1a, #333333);
-      margin: 0;
-      padding: 20px;
-      color: #f0f0f0;
-      text-align: center;
-    }
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 42px;
-      color: var(--accent);
-      margin: 40px 0 20px;
-      text-shadow: 2px 2px 5px #000;
-      letter-spacing: 3px;
-    }
-    form {
-      background: #262626;
-      padding: 30px;
-      width: 360px;
-      margin: 0 auto 30px;
-      border-radius: 12px;
-      box-shadow: 0 0 20px var(--accent);
-    }
-    form input, form select, form button {
-      width: 90%;
-      margin: 12px auto;
-      padding: 12px;
-      font-size: 16px;
-      border-radius: 8px;
-      border: 1px solid #444;
-      background: #3a3a3a;
-      color: #f0f0f0;
-      display: block;
-      box-sizing: border-box;
-    }
-    form input:focus, form select:focus { outline: 2px solid var(--accent); }
-    form button {
-      background: var(--accent);
-      color: #000;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    form button:hover { background: #00cccc; }
+<title>Carte d'identité Otaku — générateur gratuit | GANDXO</title>
+<meta name="description" content="Crée ta carte d'otaku en 1 minute : avatar, rang, statistiques et fonds anime. Télécharge ton PNG en haute définition, prêt pour WhatsApp et Instagram.">
+<meta name="theme-color" content="#0b0b12">
+<link rel="canonical" href="https://gandxo-carte-otaku.vercel.app/">
 
-    .carte {
-      position: relative;
-      width: 650px;
-      margin: 30px auto;
-      background: linear-gradient(145deg, #262626, #444);
-      background-position: center; /* Ajustez selon le besoin */
-      background-repeat: no-repeat;
-      background-size: conver;
-      image-rendering: crisp-edges;
-      border: 3px solid var(--accent);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 0 30px var(--accent);
-      font-size: 16px;
-      padding-bottom: 80px;
-      transition: all 0.3s ease-in-out;
-    }
-    .carte-header {
-  z-index: 1;
-  position: relative;
-  background: var(--accent);
-  color: #000;
-  font-family: 'Orbitron', sans-serif;
-  padding: 20px;
-  font-size: 24px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  text-align: center;
-    }
-    .carte-body {
-      display: flex;
-      padding: 20px;
-      align-items: center;
-    }
-  /* Animation d’apparition douce de la carte */
-@keyframes fadeInScale {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GANDXO · Carte Otaku">
+<meta property="og:title" content="Carte d'identité Otaku — générateur gratuit">
+<meta property="og:description" content="Ton nom, ton rang, tes stats, ton anime. Génère ta carte d'otaku et télécharge-la en PNG.">
+<meta property="og:image" content="captures/carte-exemple.png">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="860">
+<meta property="og:url" content="https://gandxo-carte-otaku.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="captures/carte-exemple.png">
 
-.carte {
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  animation: fadeInScale 0.5s ease forwards;
-}
-    .carte-body img {
-      width: 150px;
-      height: 170px;
-      object-fit: cover;
-      object-position: center;
-      border: 3px solid var(--accent);
-      border-radius: 10px;
-      margin-right: 20px;
-      box-shadow: 0 0 10px var(--accent);
-      background: #222;
-      display: block;
-    }
-    .infos { text-align: left; }
-    .infos p {
-      margin: 8px 0;
-      font-size: 18px;
-    }
-    .infos p span {
-      font-weight: 600;
-      color: var(--accent);
-    }
-  .pnb{
-    color: White;
-  }
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b12'/%3E%3Crect x='10' y='14' width='14' height='36' rx='3' fill='%2300e6e6'/%3E%3Crect x='30' y='14' width='24' height='8' rx='3' fill='%23ffffff'/%3E%3Crect x='30' y='28' width='18' height='6' rx='3' fill='%23ffffff' opacity='.7'/%3E%3Crect x='30' y='40' width='22' height='6' rx='3' fill='%23ff2d95'/%3E%3C/svg%3E">
 
-    .barcode {
-      position: absolute;
-      bottom: 90px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.8);
-      padding: 1px 3px;
-      border-radius: 3px;
-      max-width: 80px;
-    }
-    .barcode img {
-      width: 30px;
-      height: 20px;
-      display: block;
-      object-fit: contain;
-    }
-    .carte-footer {
-      background: var(--accent);
-      color: #000;
-      text-align: center;
-      padding: 12px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
-      font-weight: bold;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-    }
-    #downloadBtn {
-      padding: 14px 28px;
-      font-size: 18px;
-      background-color: var(--accent);
-      color: #000;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      margin: 30px auto;
-      box-shadow: 0 0 15px var(--accent);
-      transition: background 0.3s;
-      display: block;
-    }
-    #downloadBtn:hover { background-color: #00cccc; }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Orbitron:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
-    /* Styles RTL */
-    [dir="rtl"] .infos {
-      text-align: right;
-    }
-    [dir="rtl"] .carte-body {
-      flex-direction: row-reverse;
-    }
-    [dir="rtl"] .carte-body img {
-      margin-right: 0;
-      margin-left: 20px;
-    }
-  </style>
-  <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MYW96P6GKX"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+/* ============================================================
+   RÉGLAGES — les deux seules lignes à toucher
+   ============================================================ */
 
-  gtag('config', 'G-MYW96P6GKX');
+// Lien du produit Chariow. Vide = bouton masqué.
+// Exemple : "https://gandxo.mychariow.com/carte-otaku"
+const CHARIOW_URL = "";
+
+// Hash SHA-256 du code d'accès à vie (Chariow envoie ce code après paiement).
+// Code de démonstration actuel : OTAKU-VIE-2026
+// Pour un nouveau code : ouvre la console et tape otakuHash("MON-CODE")
+const LIFETIME_CODE_HASHES = [
+  "f545be567f5233a5f28345379cd44985281db0851b28278b543896b55903ecd9"
+];
+
+/* ============================================================ */
 </script>
 
-<script src="https://ballisticcomainvitation.com/f5/79/08/f5790877f013605bf416b97f87abb6ba.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  :root {
+    --accent: #00e6e6;
+    --accent-text: #7ff2f2;
+    --accent-soft: #7ff2f2;
+    --accent-light: #c9fbfb;
+    --accent-14: rgba(0, 230, 230, .14);
+    --accent-22: rgba(0, 230, 230, .22);
+    --accent-25: rgba(0, 230, 230, .25);
+    --accent-30: rgba(0, 230, 230, .30);
+    --accent-40: rgba(0, 230, 230, .40);
+    --accent-45: rgba(0, 230, 230, .45);
+    --accent-55: rgba(0, 230, 230, .55);
+    --accent-60: rgba(0, 230, 230, .60);
+    --accent-70: rgba(0, 230, 230, .70);
+    --ink: #08121a;
+    --bg: #07070c;
+    --panel: #12121a;
+    --panel-2: #191925;
+    --line: rgba(255, 255, 255, .1);
+    --muted: rgba(255, 255, 255, .62);
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #f2f2f7;
+    background:
+      radial-gradient(80% 60% at 12% -10%, var(--accent-22), transparent 70%),
+      radial-gradient(70% 50% at 95% 0%, rgba(255, 45, 149, .12), transparent 70%),
+      linear-gradient(160deg, var(--amb-1, #07070c) 0%, var(--amb-2, #07070c) 100%);
+    background-attachment: fixed;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-text); }
+  img { max-width: 100%; }
+
+  .shell { position: relative; z-index: 1; width: min(1180px, 100% - 32px); margin-inline: auto; }
+
+  /* Aura de l'animé choisi, derrière toute la page */
+  .page-amb {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-position: center; background-size: 240px; background-repeat: repeat;
+    opacity: .16;
+  }
+
+  /* ---------- En-tête ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 0 0;
+  }
+  .topbar-brand {
+    font-family: 'Orbitron', sans-serif; font-size: 12px;
+    letter-spacing: .34em; color: var(--accent-text); text-transform: uppercase;
+  }
+  .topbar select {
+    width: auto; padding: 7px 11px; font-size: 13px; border-radius: 8px;
+    background: #0d0d15; border-color: #2c2c3c; color: #fff;
+  }
+
+  .hero { position: relative; padding: 54px 0 38px; text-align: center; isolation: isolate; overflow: clip; }
+  .hero::before {
+    content: ""; position: absolute; inset: 4px -46px 12px; z-index: -1;
+    background:
+      radial-gradient(72% 78% at 50% 0%, var(--accent-14), transparent 72%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.032) 0 1px, transparent 1px 68px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.032) 0 1px, transparent 1px 68px);
+    -webkit-mask-image: linear-gradient(180deg, #000 4%, rgba(0,0,0,.35) 62%, transparent);
+    mask-image: linear-gradient(180deg, #000 4%, rgba(0,0,0,.35) 62%, transparent);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .7em;
+    margin: 0 0 20px; padding: 7px 14px 7px 11px;
+    font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.78);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 99px;
+    background: rgba(10, 11, 18, .7);
+  }
+  .hero-badge i {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-22), 0 0 14px var(--accent);
+  }
+  .hero-badge em {
+    font-style: normal; color: var(--accent-text);
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 4.4vw, 48px);
+    line-height: 1.06;
+    letter-spacing: .005em;
+    margin: 0 auto 18px;
+    max-width: 26ch;
+    text-wrap: balance;
+    text-transform: uppercase;
+    text-shadow: 0 6px 34px var(--accent-40);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: transparent;
+    background: linear-gradient(120deg, var(--accent), #ff2d95 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .hero p {
+    margin: 0 auto; max-width: 58ch; color: var(--muted); font-size: 15px; line-height: 1.6;
+  }
+  .hero p::after {
+    content: ""; display: block; width: 54px; height: 2px; margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  /* ---------- Mise en page ---------- */
+  .builder {
+    display: grid;
+    gap: 26px;
+    padding-bottom: 10px;
+  }
+  @media (min-width: 900px) {
+    .builder { grid-template-columns: minmax(320px, 390px) minmax(0, 1fr); align-items: start; }
+    .stage { position: sticky; top: 16px; }
+  }
+
+  /* ---------- Formulaire ---------- */
+  .panel {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .panel h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin: 0 0 16px;
+  }
+  .field { display: block; margin-bottom: 14px; }
+  .field > .lbl,
+  .group-title {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  input[type="text"], input[type="url"], select {
+    width: 100%;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: #0d0d15;
+    border: 1px solid #2c2c3c;
+    border-radius: 10px;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  input[type="text"]::placeholder, input[type="url"]::placeholder { color: #6b6b80; }
+  input[type="text"]:focus, input[type="url"]:focus, select:focus, input[type="range"]:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-25);
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 99px; background: #2c2c3c; margin: 6px 0 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #0b0b12; cursor: pointer;
+    box-shadow: 0 0 10px var(--accent-70);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px; border: 2px solid #0b0b12; border-radius: 50%;
+    background: var(--accent); cursor: pointer;
+  }
+
+  input[type="file"] {
+    width: 100%; font-size: 13px; color: var(--muted);
+    background: #0d0d15; border: 1px dashed #35354a; border-radius: 10px; padding: 10px;
+  }
+  input[type="file"]::file-selector-button {
+    font: inherit; font-size: 13px; font-weight: 600; color: #0b0b12; background: var(--accent);
+    border: 0; border-radius: 7px; padding: 7px 12px; margin-right: 10px; cursor: pointer;
+  }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 700; font-size: 14px;
+    padding: 11px 18px; border-radius: 10px; border: 1px solid transparent;
+    background: #232333; color: #fff; cursor: pointer;
+    transition: transform .15s, background .18s, border-color .18s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-ghost { background: transparent; border-color: #35354a; color: #dcdce8; }
+  .btn-ghost:hover { border-color: var(--accent); color: #fff; }
+  .btn-accent { background: var(--accent); color: var(--ink); }
+  .btn-accent:hover { background: var(--accent-light); }
+  .btn-block { width: 100%; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+  .actions { display: grid; gap: 10px; margin-top: 18px; }
+  .actions .btn { padding: 14px 18px; font-size: 15px; }
+
+  /* ---------- Pastilles de couleur ---------- */
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch {
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, .16); padding: 0;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #0d0d15, 0 0 0 4px currentColor;
+    transform: scale(1.1);
+  }
+
+  /* ---------- Choix du fond ---------- */
+  .bgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .bg-opt {
+    position: relative; cursor: pointer; padding: 0; overflow: hidden;
+    border-radius: 10px; border: 2px solid transparent;
+    aspect-ratio: 16 / 10; background: #0d0d15 center / cover no-repeat;
+    color: #fff; font: inherit;
+  }
+  .bg-opt span {
+    position: absolute; inset: auto 0 0 0; padding: 14px 6px 4px;
+    font-size: 10px; letter-spacing: .06em; text-align: center;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .82));
+  }
+  .bg-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-45); }
+  .bg-opt[data-locked="1"] span::after { content: " 🔒"; }
+  .bg-opt[data-locked="1"] { filter: saturate(.6) brightness(.72); }
+
+  /* ---------- Autocollants ---------- */
+  .stickers {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px;
+  }
+  .sticker-opt {
+    position: relative; padding: 0; cursor: pointer;
+    aspect-ratio: 1; display: grid; place-items: center;
+    border-radius: 9px; border: 1px solid var(--line); background: #0d0d15;
+  }
+  .sticker-opt svg { width: 66%; height: 66%; display: block; }
+  .sticker-opt .none { font-size: 15px; color: var(--muted); line-height: 1; }
+  .sticker-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-45); }
+  .sticker-opt[data-locked="1"] { filter: grayscale(.55) brightness(.7); }
+  .sticker-opt[data-locked="1"]::after {
+    content: "🔒"; position: absolute; top: 1px; right: 3px; font-size: 9px;
+  }
+  .sticker-pos { display: flex; gap: 6px; margin-bottom: 8px; }
+  .sticker-pos button {
+    flex: 1; padding: 6px 4px; font-size: 11px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: #0d0d15; color: var(--muted);
+  }
+  .sticker-pos button[aria-pressed="true"] {
+    border-color: var(--accent); color: #fff; box-shadow: 0 0 0 2px var(--accent-22);
+  }
+
+  /* ---------- Barre d'état du déblocage ---------- */
+  .notice {
+    display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+    font-size: 13px; border: 1px solid #4a3a12; background: #221a08; color: #ffd98a;
+  }
+  .notice.show { display: block; }
+
+  /* ---------- Scène / carte ---------- */
+  .stage { min-width: 0; }
+  .carte-wrap { container-type: inline-size; max-width: 660px; margin-inline: auto; }
+  .carte {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 660 / 430;
+    font-size: clamp(9px, 2.42vw, 16px);
+    color: #fff;
+    text-align: left;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 1.5em;
+    border: 1px solid var(--accent-60);
+    box-shadow:
+      0 1.4em 3em rgba(0, 0, 0, .6),
+      0 0 2.4em var(--accent-22);
+    background: #0b0b12;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    animation: cardIn .5s ease both;
+  }
+  @container (min-width: 1px) {
+    .carte { font-size: calc(100cqw / 41.25); }
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carte { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  .carte-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-color: #12131c;
+    background-image: var(--bg, linear-gradient(150deg, #171a2b, #0a0c14));
+    background-size: cover;
+    background-position: center;
+    transition: background-image .2s;
+  }
+  .carte-amb {
+    position: absolute; inset: 0; z-index: 1; opacity: .68;
+    background-position: center; background-size: 150px; background-repeat: repeat;
+  }
+  .carte-veil {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg, rgba(4, 5, 10, .28) 0%, rgba(4, 5, 10, .72) 42%, rgba(4, 5, 10, .9) 100%),
+      linear-gradient(180deg, rgba(4, 5, 10, .66) 0%, rgba(4, 5, 10, .3) 42%, rgba(4, 5, 10, .82) 100%);
+  }
+  .carte-sticker {
+    position: absolute; z-index: 5; width: 3.1em; height: 3.1em;
+    filter: drop-shadow(0 .22em .45em rgba(0, 0, 0, .6));
+    pointer-events: none;
+  }
+  .carte-sticker svg { width: 100%; height: 100%; display: block; }
+  .carte-sticker[data-pos="tl"] { top: 3.9em; left: .55em; }
+  .carte-sticker[data-pos="tr"] { top: 3.9em; right: .55em; }
+  .carte-sticker[data-pos="br"] { bottom: 3.2em; right: .7em; }
+
+  /* ---------- Bandeau d'en-tête ---------- */
+  .carte-head {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; gap: .8em;
+    padding: .68em 1.05em .62em;
+    background: linear-gradient(90deg, rgba(7, 8, 13, .95), rgba(7, 8, 13, .72));
+    border-bottom: 2px solid var(--accent);
+  }
+  .crest {
+    flex: 0 0 auto; width: 1.8em; height: 2em; display: block;
+    color: var(--accent); filter: drop-shadow(0 0 .4em var(--accent-55));
+  }
+  .crest svg { width: 100%; height: 100%; display: block; }
+  .head-titles { flex: 1; min-width: 0; }
+  .head-titles strong {
+    display: block; font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: .95em; letter-spacing: .15em; line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .head-titles small {
+    display: block; margin-top: .3em; font-size: .45em; letter-spacing: .24em;
+    text-transform: uppercase; color: rgba(255, 255, 255, .62);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .head-id { flex: 0 0 auto; text-align: right; }
+  .head-id .id-lbl {
+    display: block; font-size: .42em; letter-spacing: .26em;
+    text-transform: uppercase; color: rgba(255, 255, 255, .58);
+  }
+  .head-id .id-val {
+    display: block; margin-top: .18em;
+    font-family: 'Orbitron', sans-serif; font-size: .72em; font-weight: 700;
+    letter-spacing: .1em; color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Corps : photo + champs ---------- */
+  .carte-body {
+    position: relative; z-index: 3;
+    display: grid; grid-template-columns: 9.2em minmax(0, 1fr);
+    gap: 1.05em; padding: .85em 1.05em .5em;
+    flex: 1; min-height: 0;
+  }
+  .carte-photo-col {
+    display: flex; flex-direction: column; gap: .45em;
+    min-width: 0; min-height: 0;
+  }
+  .avatar {
+    position: relative; flex: 1 1 auto; min-height: 0;
+    border-radius: .55em; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .5);
+    background: #14141f;
+    box-shadow:
+      0 .6em 1.5em rgba(0, 0, 0, .6),
+      0 0 0 .18em rgba(4, 5, 10, .55),
+      0 0 1.3em var(--accent-22);
+  }
+  .avatar img {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .avatar::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(3, 4, 9, .42) 0%, rgba(3, 4, 9, 0) 30%, rgba(3, 4, 9, 0) 58%, rgba(3, 4, 9, .72) 100%);
+  }
+  .avatar::before {
+    content: ""; position: absolute; top: .32em; left: .32em; z-index: 2;
+    width: .95em; height: .95em;
+    border-top: 2px solid var(--accent-text); border-left: 2px solid var(--accent-text);
+    border-top-left-radius: .22em;
+    filter: drop-shadow(0 0 .25em rgba(0, 0, 0, .8));
+  }
+  .avatar-bar {
+    position: absolute; inset: auto 0 0 0; z-index: 2;
+    background: var(--accent); color: var(--ink);
+    font-family: 'Orbitron', sans-serif; font-size: .46em; font-weight: 700;
+    letter-spacing: .26em; text-align: center; padding: .3em 0; text-transform: uppercase;
+  }
+
+  .carte-info { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .carte-name {
+    margin: 0 0 .45em; padding-bottom: .32em;
+    border-bottom: 2px solid var(--accent);
+    font-family: 'Poppins', sans-serif; font-weight: 700;
+    font-size: 1.32em; line-height: 1.06; letter-spacing: .01em;
+    text-transform: uppercase;
+    text-shadow: 0 .1em .45em rgba(0, 0, 0, .8);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; overflow-wrap: anywhere;
+  }
+
+  .rows { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .row {
+    display: grid; grid-template-columns: 5.8em minmax(0, 1fr); gap: .6em;
+    align-items: baseline; margin: 0; padding: .3em 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+  }
+  .row-k {
+    font-size: .48em; letter-spacing: .2em; text-transform: uppercase;
+    font-weight: 600; color: rgba(255, 255, 255, .6);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .row b {
+    font-size: .64em; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 .05em .3em rgba(0, 0, 0, .6);
+  }
+  .row:last-child b { color: var(--accent-text); }
+
+  .sign {
+    margin-top: auto; padding-top: .8em; text-align: right;
+  }
+  .sign-name {
+    display: inline-block; max-width: 100%; font-family: 'Caveat', cursive;
+    font-size: 1.5em; font-weight: 600; line-height: 1.15; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding-bottom: .06em; border-bottom: 1px solid rgba(255, 255, 255, .45);
+    text-shadow: 0 .05em .3em rgba(0, 0, 0, .5);
+    transform-origin: right bottom;
+  }
+  .sign-line { display: none; }
+  .sign small {
+    display: block; margin-top: .3em; font-size: .4em; letter-spacing: .22em;
+    text-transform: uppercase; color: rgba(255, 255, 255, .62);
+  }
+
+  .carte-quote {
+    position: relative; z-index: 3;
+    margin: .5em 0 0; padding: .05em 0 .05em .65em;
+    border-left: 2px solid var(--accent);
+    font-size: .58em; font-style: italic; line-height: 1.35;
+    color: rgba(255, 255, 255, .92);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .carte-quote[hidden] { display: none; }
+
+  .code {
+    display: flex; flex-direction: column; align-items: center; gap: .28em;
+    text-align: center;
+  }
+  #qr {
+    width: 4.2em; height: 4.2em; display: block;
+    background: #fff; border-radius: .3em; padding: .1em; box-sizing: content-box;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 .2em .6em rgba(0, 0, 0, .5);
+  }
+  #qr[hidden] { display: none; }
+  .code-text {
+    margin-top: .1em; font-size: .4em; letter-spacing: .14em;
+    color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .carte-foot {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 1em;
+    padding: .62em 1.05em .66em;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(6, 7, 12, .66);
+  }
+  .carte-brand {
+    font-size: .35em; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255, 255, 255, .34); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .carte-brand b { color: var(--accent-text); opacity: .72; }
+  .carte-url {
+    font-size: .44em; letter-spacing: .12em; color: rgba(255, 255, 255, .45);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Carte vide = contour pointillé */
+  .carte[data-empty="1"] .carte-bg { filter: grayscale(.6) brightness(.7); }
+  .carte[data-empty="1"] .carte-mark { opacity: .03; }
+
+  /* Carte en arabe : sens de lecture inversé */
+  [dir="rtl"] .carte { text-align: right; }
+  [dir="rtl"] .carte-quote { border-left: 0; border-right: 2px solid var(--accent); padding-left: 0; padding-right: .65em; }
+  [dir="rtl"] .head-id { text-align: left; }
+  [dir="rtl"] .sign { text-align: left; }
+  [dir="rtl"] .carte-name { direction: rtl; }
+  [dir="rtl"] .bar i { margin-left: auto; }
+
+  /* ---------- Zone de téléchargement ---------- */
+  .stage-actions { display: grid; gap: 10px; margin-top: 20px; }
+  .stage-actions p { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* ---------- Accès à vie ---------- */
+  .lifetime {
+    margin: 46px 0 10px; padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--accent-30);
+    background:
+      radial-gradient(90% 120% at 100% 0%, var(--accent-14), transparent 60%),
+      linear-gradient(180deg, #13131d, #0d0d14);
+  }
+  .lifetime-grid { display: grid; gap: 22px; align-items: center; }
+  @media (min-width: 760px) { .lifetime-grid { grid-template-columns: 1.15fr .85fr; } }
+  .lifetime .kicker {
+    font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--accent-text); margin: 0 0 8px; font-weight: 600;
+  }
+  .lifetime h2 {
+    font-family: 'Orbitron', sans-serif; font-size: clamp(19px, 2.6vw, 26px);
+    line-height: 1.2; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .02em;
+  }
+  .lifetime .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; max-width: 46ch; }
+  #lifetime ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  #lifetime li { font-size: 14px; padding-left: 24px; position: relative; }
+  #lifetime li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: var(--accent); font-weight: 700;
+  }
+  .buy {
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; background: rgba(0, 0, 0, .25); display: grid; gap: 10px;
+  }
+  .buy .price-note { font-size: 12px; color: var(--muted); margin: 4px 0 0; text-align: center; }
+  .buy .price-note[hidden] { display: none; }
+  .buy .status {
+    font-size: 13px; font-weight: 600; color: var(--accent-text);
+    display: none; align-items: center; gap: 8px;
+  }
+  .buy .status.show { display: flex; }
+  .code-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .code-form input { padding: 11px 12px; }
+  .buy .divider {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+  }
+  .buy .divider::before, .buy .divider::after {
+    content: ""; flex: 1; height: 1px; background: var(--line);
+  }
+
+  /* ---------- Emplacement publicitaire (vide = invisible) ---------- */
+  .pub-slot:empty { display: none; }
+  .pub-slot { margin: 26px auto; text-align: center; }
+  body.lifetime .pub-slot { display: none !important; }
+
+  /* ---------- Pied de page ---------- */
+  footer.site {
+    margin-top: 40px; padding: 26px 0 40px;
+    border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+  footer.site a { color: #dcdce8; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .2); }
+  footer.site a:hover { color: var(--accent-text); border-color: currentColor; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+
+  /* ---------- Fenêtre de recadrage ---------- */
+  .crop-modal {
+    position: fixed; inset: 0; z-index: 100;
+    display: none; place-items: center;
+    background: rgba(3, 3, 8, .86); padding: 18px;
+  }
+  .crop-modal.open { display: grid; }
+  .crop-box {
+    width: min(440px, 100%);
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 18px;
+  }
+  .crop-box h3 {
+    margin: 0 0 4px; font-family: 'Orbitron', sans-serif; font-size: 14px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text);
+  }
+  .crop-box p { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+  .crop-view {
+    position: relative; margin: 0 auto 12px;
+    width: 100%; max-width: 300px; aspect-ratio: 150 / 170;
+    border-radius: 12px; overflow: hidden; background: #000;
+    border: 2px solid var(--accent); cursor: grab; touch-action: none;
+  }
+  .crop-view:active { cursor: grabbing; }
+  .crop-view canvas { width: 100%; height: 100%; display: block; }
+  .crop-zoom { width: 100%; margin: 0 0 14px; }
+  .crop-actions { display: flex; gap: 8px; }
+  .crop-actions .btn { flex: 1; }
+
+  /* ---------- Divers ---------- */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+</style>
 </head>
 <body>
-  <h1>Créer ta carte d'identité Otaku avec GANDXO</h1>
 
- <p>Notre générateur de carte Otaku a déjà attiré plus de 500 utilisateurs !
-Je suis disponible pour faire de la publicité (produits, services, chaînes, pages...) sur ce site.
-Intéressé ? Contactez-moi dès maintenant !
-   <ul>
-     <li>Compte Facebook : <a href="https://www.facebook.com/profile.php?id=100077566350367" target="_blank">Contact du créateur</a>.</li>
-     <li>Whatsapp: <a href="https://wa.me/qr/VSIIYLVPVFI4J1" target="_blank">Ecrire sur whatsapp</a></li>
-   </ul>
-   </p>
-  <p class="pnb"><strong>NB:</strong>Veuillez Rogner après avoir choisis la photo pas avant</p>
-  <form id="otakuForm">
-    <select id="langue" onchange="changerLangue()">
+<div class="page-amb" id="pageAmb" aria-hidden="true"></div>
+
+<div class="shell">
+  <div class="topbar">
+    <span class="topbar-brand">GANDXO</span>
+    <label class="sr-only" for="langSel" data-i18n="labelLang">Langue</label>
+    <select id="langSel" autocomplete="off">
       <option value="fr">Français</option>
       <option value="en">English</option>
       <option value="es">Español</option>
@@ -220,383 +690,1466 @@ Intéressé ? Contactez-moi dès maintenant !
       <option value="mg">Malagasy</option>
       <option value="ar">العربية</option>
     </select>
-    <input type="text" id="nom" placeholder="Nom" required>
-    <input type="text" id="prenom" placeholder="Prénom" required>
-    <input type="text" id="perso" placeholder="Personnage préféré" required>
-    <input type="text" id="anime" placeholder="Animé préféré" required>
-    <select id="type">
-      <option>Shonen</option>
-      <option>Shojo</option>
-      <option>Isekai</option>
-      <option>Seinen</option>
-      <option>Ecchi</option>
-    </select>
-    <input type="text" id="rang" placeholder="Rang" required>
-    <input type="text" id="citation" placeholder="Citation préférée (facultatif)">
-    <input type="file" id="photo" accept="image/*">
-    <button type="button" onclick="rognerPhoto()">Rogner la photo</button>
-    <label for="couleur">Choisis ta couleur :</label>
-    <select id="couleur" onchange="changerCouleurCarte()">
-      <option value="#ff69b4">Rose</option>
-      <option value="#ff3c3c">Rouge</option>
-      <option value="#ffa500">Orange</option>
-      <option value="#ffff00">Jaune</option>
-      <option value="#00ff00">Vert</option>
-      <option value="#00ced1">Cyan</option>
-      <option value="#1e90ff">Bleu</option>
-      <option value="#8a2be2">Violet</option>
-      <option value="#ff1493">Fuchsia</option>
-     <option value="#808080">Gris</option>
-     <option value="#00bfff">Bleu ciel</option>
-     <option value="#ffb6c1">Rose clair</option>
-     <option value="#2e8b57">Vert foncé</option>
-     <option value="#c71585">Rose foncé</option>
-     <option value="#ffd700">Or</option>
-     <option value="#e6e6fa">Lavande</option>
-</select>
-    <label for="background">Choisis ton image de fond :</label>
-<select id="background" onchange="previewBackground()" aria-label="Choisir l'image de fond">
-  <option value="https://i.ibb.co/kgDFXrMj/dc4b1b59c88b0771e852053272733fb4-2.jpg">Obito</option>
- <option value="https://i.ibb.co/xSr76swN/2d13cce96aeb501be89ae4f25eca35d8.jpg">Anime boy 2</option>
-  <option value="https://i.ibb.co/tPmf8Nmt/0379c97cb12f8fd26fa51bffa636ed39.jpg">Gojo banner</option>
-  <option value="https://i.ibb.co/FL9hT47w/9f522e9da02a6d2f26ec4327bde3d28d-2.jpg">Luffy</option>
-  <option value="https://i.ibb.co/whb5Dw0n/a97b28b642f082dd10aa0aa46072828f-2.jpg">Sharingan 1</option>
-<option value="https://i.ibb.co/JWrpQ3J9/bdb8f5acfcac08b45a4d295881eefd6b.jpg">Toji banner</option>
-  <option value="https://i.ibb.co/6RhSRd31/047d1b99cd5a784fe5bb845793d78c9f-2.jpg">Dragon 1</option>
-  <option value="https://i.ibb.co/7NYJNcSn/e7d5aff48e7d1eec499ebcc5bfc85b74-2.jpg">Sharingan 2</option>
-  <option value="https://i.ibb.co/NnJmgSNQ/58f160fa8af9a9ce9bee60befb1b926d-2.jpg">Dragon 2</option>
-  <option value="https://i.ibb.co/Y4C7pDGT/161140d8451e747055d8c479936d6fd2.jpg">Chrollo banner</option>
-  <option value="https://i.ibb.co/k2M7pcMD/40ea9c34484ddc8969e1f3d17da621bd.jpg">Black Luffy</option>
-  <option value="https://i.ibb.co/q3S3JKh5/93c1e8653c6bb61d9455cd5721717cbd.jpg">Black yorishi</option>
-  <option value="https://i.ibb.co/5W1Xy8Y2/cecea15ee563e782b63a5340d24248d7.jpg">Sasuke black</option>
-  <option value="https://i.ibb.co/6cdsHnTN/b4d2b038563748bc7b5261209f716e2c.jpg">Zenitsu black</option>
-  <option value="https://i.ibb.co/MDX4HwR8/c0526ffff85d4d78c0c6eb128ee6ad38.jpg">Barbe blanche</option>
-  <option value="https://i.ibb.co/rKZRRkYX/IMG-20250618-WA0018.jpg">Zenitsu 2</option>
-  <option value="https://i.ibb.co/27Q5wCQS/5e75ef48e100d376243e7acb2365c208.jpg">Fond fleur japonais black</option>
-  <option value="https://i.ibb.co/YTBVVGKD/c9fd2f3d961a669b46e0c0ac0582dcd9.jpg">Fond soul eater black</option>
-  <option value="https://i.ibb.co/jxBS6Q0/269c29f550cd6361e6531a274034ac59.jpg">Bunny girl senpai</option>
-  <option value="https://i.ibb.co/JwvBBBq9/251c0a6433814ac09758c19e9168b519.jpg">Garou fond black</option>
-  <option value="https://i.ibb.co/NgGpDqJ7/822fa20c05e3048434cfbf122b4e90f1.jpg">Sung jinwoo</option>
-  <option value="https://i.ibb.co/twvqVB5w/IMG-20250618-WA0054.jpg">Satoru Gojo</option>
-  <option value="https://i.ibb.co/4RPDCJ56/IMG-20250618-WA0057.jpg">Girl Kawaii</option>
-  <option value="https://i.ibb.co/v67Qs7vt/IMG-20250618-WA0055.jpg">Solo leveling</option>
-  <option value="https://i.ibb.co/jPG7MKvh/IMG-20250618-WA0062.jpg">Satoru Gojo 2</option>
-  <option value="https://i.ibb.co/KpLYvGJd/IMG-20250618-WA0051.jpg">Girl fond 2</option>
-  <option value="https://i.ibb.co/B2CL1XL1/IMG-20250618-WA0061.jpg">Sukuna</option>
-  <option value="https://i.ibb.co/bYfqdpr/IMG-20250618-WA0059.jpg">Gojo 2</option>
-  <option value="https://i.ibb.co/TVX4Wz7/644501f2f4374d51dc5116e35c776f95.jpg">Kawaii fond</option>
-  <option value="https://i.ibb.co/qMnh06kP/b71f31eb609d3736b17a5826044275c3.jpg">Girl fond 3</option>
-  <option value="https://i.ibb.co/Mx3cb73R/336c57cf19f0b2162cbae754e053c205.jpg">Girl fond 4</option>
-  <option value="https://i.ibb.co/HDNsWpx9/26a2cc5025bf4f4506163b8b61606610.jpg">Kawaii fond 2</option>
-  <option value="https://i.ibb.co/FbnRNtCQ/6df0937df39ae77797cdb254f4f6979c.jpg">Kawaii fond 3</option>
-  <option value="default">Aucune (par défaut)</option>
-</select>
-    <button type="button" onclick="genererCarte()">Générer la carte 😍</button>
-  </form>
-
-  <div id="carte" class="carte" style="display: none;">
-    <div class="carte-header" data-translate="header">Carte d'identité Otaku</div>
-    <div class="carte-body">
-      <img id="imagePreview" src="https://via.placeholder.com/150x170.png?text=Photo" alt="Photo">
-      <div class="infos">
-        <p data-translate="nom">Nom : <span></span></p>
-        <p data-translate="prenom">Prénom : <span></span></p>
-        <p data-translate="perso">Personnage préféré : <span></span></p>
-        <p data-translate="anime">Animé préféré : <span></span></p>
-        <p data-translate="type">Type de manga : <span></span></p>
-        <p data-translate="rang">Rang : <span></span></p>
-        <p id="txtCitation" data-translate="citation" style="display: none;">Citation préférée : <span></span></p>
-      </div>
-    </div>
-    <div class="barcode">
-      <img src="https://bwipjs-api.metafloor.com/?bcid=code128&text=Otaku&includetext" alt="Code Barre">
-    </div>
-    <div class="carte-footer" data-translate="footer">
-Une carte ? Non. Une relique d’un autre monde
-    </div>
   </div>
 
-  <button id="downloadBtn" onclick="telechargerCarte()">Télécharger la carte📥</button>
+  <header class="hero">
+    <span class="hero-badge"><i aria-hidden="true"></i>GANDXO<em data-i18n="cardTag">Carte Otaku</em></span>
+    <h1 data-i18n="heroTitle">Ta carte d'<em>otaku</em>, en 1 minute</h1>
+    <p data-i18n="heroSub">Remplis le formulaire, choisis ton fond, génère et télécharge ta carte en PNG. Prête pour WhatsApp et Instagram.</p>
+  </header>
 
-<!-- ✅ POPUP HTML -->
-<div id="fb-popup" style="display:none; position:fixed; bottom:20px; right:20px; background:#fff; color:#000; padding:15px; border-radius:12px; box-shadow:0 0 15px rgba(0,0,0,0.2); z-index:9999; font-family:sans-serif; max-width:300px;">
-  <strong>🔥 Hey otaku !</strong><br>
-  Abonne-toi au compte Facebook du créateur pour le soutenir 👇<br>
-  <a href="https://www.facebook.com/exau.ce.706852" target="_blank" style="color:#1877F2; font-weight:bold; text-decoration:none;">👉 Suis-nous sur Facebook</a>
-  <br><br>
-  <button onclick="closePopup()" style="margin-top:10px; padding:6px 12px; border:none; background:#444; color:#fff; border-radius:8px; cursor:pointer;">Fermer</button>
-</div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<!-- Social Bar Adsterra -->
-<script src="https://pl28567449.effectivegatecpm.com/66/d3/96/66d396ecea6914d558bdea9d8c16a714.js"></script>
-  <script>
-    const traductions = {
-      fr: {
-        header: "Carte d'identité Otaku",
-        nom: "Nom :",
-        prenom: "Prénom :",
-        perso: "Personnage préféré :",
-        anime: "Animé préféré :",
-        type: "Type de manga :",
-        rang: "Rang :",
-        citation: "Citation préférée :",
-        footer: "Ni rêve, ni illusion. Juste toi et l’univers infini des animés."
-      },
-      en: {
-        header: "Otaku ID Card",
-        nom: "Last Name :",
-        prenom: "First Name :",
-        perso: "Favorite Character :",
-        anime: "Favorite Anime :",
-        type: "Manga Type :",
-        rang: "Rank :",
-        citation: "Favorite Quote :",
-        footer: "No dream, no illusion. Just you and the infinite anime universe."
-      },
-      es: {
-        header: "Tarjeta de Identidad Otaku",
-        nom: "Apellido :",
-        prenom: "Nombre :",
-        perso: "Personaje Favorito :",
-        anime: "Anime Favorito :",
-        type: "Tipo de Manga :",
-        rang: "Rango :",
-        citation: "Cita Favorita :",
-        footer: "Ni sueño, ni ilusión. Solo tú y el universo infinito del anime."
-      },
-      fil: {
-        header: "Otaku ID Card",
-        nom: "Pangalan :",
-        prenom: "Pangalan sa Gitna :",
-        perso: "Paboritong Tauhan :",
-        anime: "Paboritong Anime :",
-        type: "Uri ng Manga :",
-        rang: "Ranggo :",
-        citation: "Paboritong Quote :",
-        footer: "Walang pangarap, walang ilusyon. Ikaw at ang walang hanggang mundo ng anime."
-      },
-      mg: {
-        header: "Karapanondro Otaku",
-        nom: "Anarana :",
-        prenom: "Anarana fanampiny :",
-        perso: "Tantara tianao :",
-        anime: "Anime tianao :",
-        type: "Karazana Manga :",
-        rang: "Laharana :",
-        citation: "Ohatra tianao :",
-        footer: "Tsy nofy, tsy fitaka. Hianao sy ny anime rehetra."
-      },
-      ar: {
-        header: "بطاقة هوية أوتاكو",
-        nom: "الاسم العائلي :",
-        prenom: "الاسم الأول :",
-        perso: "الشخصية المفضلة :",
-        anime: "الأنمي المفضل :",
-        type: "نوع المانجا :",
-        rang: "الرتبة :",
-        citation: "الاقتباس المفضل :",
-        footer: "لا حلم ولا وهم. فقط أنت والكون اللامتناهي للأنمي."
-      }
-    };
+  <main class="builder">
+    <!-- ============ FORMULAIRE ============ -->
+    <section class="panel" aria-labelledby="formTitle">
+      <h2 id="formTitle" data-i18n="formTitle">Ta carte</h2>
+      <form id="otakuForm" novalidate>
+        <div class="row-2">
+          <label class="field" for="prenom">
+            <span class="lbl" data-i18n="labelPrenom">Prénom</span>
+            <input type="text" id="prenom" name="prenom" required autocomplete="given-name" data-i18n-ph="phPrenom" placeholder="Exaucé">
+          </label>
+          <label class="field" for="nom">
+            <span class="lbl" data-i18n="labelNom">Nom</span>
+            <input type="text" id="nom" name="nom" required autocomplete="family-name" data-i18n-ph="phNom" placeholder="Obaguidi">
+          </label>
+        </div>
 
-    function changerLangue() {
-      const langue = document.getElementById('langue').value;
-      const elements = document.querySelectorAll('[data-translate]');
+        <label class="field" for="perso">
+          <span class="lbl" data-i18n="labelPerso">Personnage préféré</span>
+          <input type="text" id="perso" name="perso" required data-i18n-ph="phPerso" placeholder="Gojo Satoru">
+        </label>
 
-      elements.forEach(el => {
-        const key = el.getAttribute('data-translate');
-        el.childNodes[0].textContent = traductions[langue][key];
-      });
+        <div class="row-2">
+          <label class="field" for="anime">
+            <span class="lbl" data-i18n="labelAnime">Animé préféré</span>
+            <input type="text" id="anime" name="anime" required data-i18n-ph="phAnime" placeholder="Jujutsu Kaisen">
+          </label>
+          <label class="field" for="type">
+            <span class="lbl" data-i18n="labelType">Type</span>
+            <select id="type" name="type">
+              <option>Shonen</option>
+              <option>Shojo</option>
+              <option>Isekai</option>
+              <option>Seinen</option>
+              <option>Ecchi</option>
+              <option>Mecha</option>
+              <option>Slice of life</option>
+            </select>
+          </label>
+        </div>
 
-      document.getElementById('citation').placeholder = traductions[langue].citation.replace(' :', '') + ' (facultatif)';
+        <label class="field" for="rang">
+          <span class="lbl" data-i18n="labelRang">Rang ou titre</span>
+          <input type="text" id="rang" name="rang" required maxlength="28" data-i18n-ph="phRang" placeholder="Special Grade">
+        </label>
 
-      const carte = document.getElementById('carte');
-      if(langue === 'ar') {
-        carte.style.direction = 'rtl';
-        document.querySelector('.infos').style.textAlign = 'right';
-      } else {
-        carte.style.direction = 'ltr';
-        document.querySelector('.infos').style.textAlign = 'left';
-      }
-    }
+        <label class="field" for="citation">
+          <span class="lbl" data-i18n="labelCitation">Citation (facultatif)</span>
+          <input type="text" id="citation" name="citation" maxlength="90" data-i18n-ph="phCitation" placeholder="Je suis le plus fort parce que je le veux.">
+        </label>
 
-    function genererCarte() {
-      const langue = document.getElementById('langue').value;
+        <label class="field" for="lien">
+          <span class="lbl" data-i18n="labelLien">Lien réseau social (facultatif)</span>
+          <input type="url" id="lien" name="lien" inputmode="url" maxlength="200" autocomplete="url" data-i18n-ph="phLien" placeholder="https://instagram.com/toncompte">
+        </label>
+        <p class="hint" data-i18n="qrHint">Le code QR de la carte renvoie vers ce lien.</p>
 
-      document.querySelector('[data-translate="nom"] span').textContent = document.getElementById("nom").value;
-      document.querySelector('[data-translate="prenom"] span').textContent = document.getElementById("prenom").value;
-      document.querySelector('[data-translate="perso"] span').textContent = document.getElementById("perso").value;
-      document.querySelector('[data-translate="anime"] span').textContent = document.getElementById("anime").value;
-      document.querySelector('[data-translate="type"] span').textContent = document.getElementById("type").value;
-      document.querySelector('[data-translate="rang"] span').textContent = document.getElementById("rang").value;
+        <label class="field" for="photo">
+          <span class="lbl" data-i18n="labelPhoto">Ta photo</span>
+          <input type="file" id="photo" accept="image/*">
+        </label>
+        <button type="button" class="btn btn-ghost btn-block" id="cropBtn" data-i18n="crop">Rogner la photo</button>
+        <p class="hint" data-i18n="cropHint">Le cadrage est gardé. Tu peux le refaire avant de générer.</p>
 
-      const citation = document.getElementById("citation").value.trim();
-      const citationEl = document.getElementById("txtCitation");
-      if (citation) {
-        citationEl.style.display = "block";
-        citationEl.querySelector("span").textContent = citation;
-      } else {
-        citationEl.style.display = "none";
-      }
+        <div class="field" style="margin-top:16px">
+          <span class="group-title" id="colorTitle" data-i18n="labelColor">Couleur</span>
+          <div class="swatches" id="swatches" role="group" aria-labelledby="colorTitle"></div>
+        </div>
 
-      const carte = document.getElementById("carte");
-      carte.style.display = "block";
-      carte.style.animation = "none";
-      void carte.offsetWidth;
-      carte.style.animation = "fadeInScale 0.5s ease forwards";
+        <div class="field">
+          <span class="group-title" id="bgTitle" data-i18n="labelBg">Fond de carte</span>
+          <div class="bgs" id="bgs" role="group" aria-labelledby="bgTitle"></div>
+          <p class="hint" id="bgHint" data-i18n="premiumHint">Les fonds avec un cadenas font partie de l'accès à vie.</p>
+        </div>
 
-      const file = document.getElementById("photo").files[0];
-      const image = document.getElementById("imagePreview");
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          image.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      } else {
-        image.src = "https://via.placeholder.com/150x170.png?text=Photo";
-      }
+        <div class="field">
+          <span class="group-title" id="ambTitle" data-i18n="ambTitle">Ambiance</span>
+          <select id="ambiance" aria-labelledby="ambTitle"></select>
+          <p class="hint" id="ambHint" data-i18n="ambHint">Le fond de la page et de la carte suivent ton animé.</p>
+        </div>
 
-      if(langue === 'ar') {
-        document.querySelector('.infos').style.textAlign = 'right';
-      } else {
-        document.querySelector('.infos').style.textAlign = 'left';
-      }
-    }
+        <div class="field">
+          <span class="group-title" id="stickerTitle" data-i18n="stickerTitle">Autocollants</span>
+          <div class="stickers" id="stickers" role="group" aria-labelledby="stickerTitle"></div>
+          <div class="sticker-pos" id="stickerPos" role="group" aria-labelledby="stickerTitle" hidden>
+            <button type="button" data-pos="tl" aria-pressed="false" data-i18n="posTL">Haut gauche</button>
+            <button type="button" data-pos="tr" aria-pressed="false" data-i18n="posTR">Haut droite</button>
+            <button type="button" data-pos="br" aria-pressed="false" data-i18n="posBR">Bas droite</button>
+          </div>
+          <p class="hint" data-i18n="stickerHint">Choisis un autocollant, puis sa place sur la carte. Réservé à l'accès à vie.</p>
+        </div>
 
-    function telechargerCarte() {
-      const carte = document.getElementById("carte");
-      window.scrollTo(0, carte.offsetTop - 100);
+        <div class="actions">
+          <button type="submit" class="btn btn-accent btn-block" data-i18n="generate">Générer ma carte</button>
+          <button type="button" class="btn btn-ghost btn-block" id="resetBtn" data-i18n="reset">Tout effacer</button>
+        </div>
+        <div class="notice" id="notice" role="status"></div>
+      </form>
+    </section>
 
-      html2canvas(carte, {
-        useCORS: true,
-        allowTaint: false,
-        scale: 2,
-        backgroundColor: null
-      }).then(canvas => {
-        const link = document.createElement("a");
-        link.download = "carte_otaku.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      }).catch(error => {
-        alert("Erreur lors de la capture : " + error);
-      });
-    }
+    <!-- ============ CARTE ============ -->
+    <section class="stage" aria-label="Aperçu de la carte">
+      <div class="carte-wrap">
+        <article class="carte" id="carte" data-empty="1" aria-live="polite">
+          <div class="carte-bg" id="carteBg"></div>
+          <div class="carte-amb" id="carteAmb" aria-hidden="true"></div>
+          <div class="carte-veil"></div>
+          <div class="carte-sticker" id="carteSticker" data-pos="br" hidden aria-hidden="true"></div>
 
-    function changerCouleurCarte() {
-      const couleur = document.getElementById("couleur").value;
-      document.documentElement.style.setProperty("--accent", couleur);
-    }
-function previewBackground() {
-  const background = document.getElementById("background").value;
-  const carte = document.getElementById("carte");
-  if (background === "default") {
-    carte.style.background = "linear-gradient(145deg, #262626, #444)";
-    carte.style.backgroundImage = "none";
-  } else {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onerror = () => {
-      alert("Erreur : L'image de fond n'a pas pu être chargée.");
-      carte.style.backgroundImage = "none";
-    };
-    img.onload = () => {
-      carte.style.background = "none";
-      carte.style.backgroundImage = `url("${background}")`;
-      carte.style.backgroundSize = "cover";
-      carte.style.backgroundPosition = "center";
-    };
-    img.src = background;
-  }
-}
-    function rognerPhoto() {
-      const input = document.getElementById("photo");
-      const image = document.getElementById("imagePreview");
+          <header class="carte-head">
+            <span class="crest" aria-hidden="true">
+              <svg viewBox="0 0 32 36" fill="none"><path d="M16 1.5 30 6v13c0 8-6 13.4-14 15.9C8 32.4 2 27 2 19V6z" stroke="currentColor" stroke-width="2"/><path d="m16 10.5 1.9 4.6 5 .4-3.8 3.3 1.2 4.9-4.3-2.6-4.3 2.6 1.2-4.9-3.8-3.3 5-.4z" fill="currentColor"/></svg>
+            </span>
+            <span class="head-titles">
+              <strong data-i18n="cardTag">Carte Otaku</strong>
+              <small id="cardSub" data-i18n="cardSub">Identité de fan · GANDXO</small>
+            </span>
+            <span class="head-id">
+              <span class="id-lbl">N°</span>
+              <b class="id-val" id="serie">0000 0000</b>
+            </span>
+          </header>
 
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const img = new Image();
-          img.onload = function () {
-            const size = Math.min(img.width, img.height);
-            const sx = (img.width - size) / 2;
-            const sy = (img.height - size) / 2;
+          <div class="carte-body">
+            <div class="carte-photo-col">
+              <figure class="avatar" style="margin:0">
+                <img id="imagePreview" alt="" width="150" height="170" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 170'%3E%3Crect width='150' height='170' fill='%2314141f'/%3E%3Ccircle cx='75' cy='66' r='27' fill='%233d3d52'/%3E%3Cpath d='M27 170c0-28 21-48 48-48s48 20 48 48z' fill='%233d3d52'/%3E%3C/svg%3E">
+                <figcaption class="avatar-bar" data-i18n="avatarLabel">Otaku</figcaption>
+              </figure>
+              <div class="code">
+                <canvas id="qr" width="480" height="480" aria-hidden="true" hidden></canvas>
+                <span class="code-text" id="codeText">N° 0000 0000</span>
+              </div>
+            </div>
 
-            const canvas = document.createElement("canvas");
-            canvas.width = 150;
-            canvas.height = 170;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, sx, sy, size, size, 0, 0, 150, 170);
+            <div class="carte-info">
+              <h3 class="carte-name" id="outName">Prénom Nom</h3>
+              <div class="rows">
+                <p class="row"><span class="row-k" data-i18n="rowNom">Nom</span><b id="outNom">Nom</b></p>
+                <p class="row"><span class="row-k" data-i18n="rowPrenom">Prénom</span><b id="outPrenom">Prénom</b></p>
+                <p class="row"><span class="row-k" data-i18n="cPerso">Personnage</span><b id="outPerso">—</b></p>
+                <p class="row"><span class="row-k" data-i18n="cAnime">Animé</span><b id="outAnime">—</b></p>
+                <p class="row"><span class="row-k" data-i18n="labelType">Type</span><b id="outType">Shonen</b></p>
+                <p class="row"><span class="row-k" data-i18n="rowRang">Rang</span><b id="outRang">Rang</b></p>
+              </div>
+              <blockquote class="carte-quote" id="outCitation" hidden>—</blockquote>
+              <div class="sign">
+                <span class="sign-name" id="outSign">Prénom Nom</span>
+                <span class="sign-line" aria-hidden="true"></span>
+                <small data-i18n="sigLabel">Signature</small>
+              </div>
+            </div>
+          </div>
 
-            image.src = canvas.toDataURL("image/png");
-          };
-          img.src = e.target.result;
-        };
-                reader.readAsDataURL(input.files[0]);
-      } else {
-        alert("Veuillez d'abord choisir une photo.");
-      }
-    }
-  </script>
-<div id="ebook-notif" style="
-    position: center;
-    bottom: 20px;
-    right: 20px;
-    background: #fff;
-    color: #000;
-    border-radius: 12px;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-    padding: 16px 20px;
-    z-index: 9999;
-    display: none;
-    font-family: sans-serif;
-    width: 280px;
-    animation: fadeIn 0.5s ease-in-out;
-">
-    <span onclick="this.parentElement.style.display='none'" 
-          style="position: absolute; top: 8px; right: 12px; cursor: pointer;">✖</span>
-    <strong>📘 Nouveau !</strong><br>
-    Le créateur de ce site a lancé un eBook pour créer ton premier site web !<br><br>
-    <a href="https://osxzfvga.mychariow.com" target="_blank" 
-       style="color: #1a73e8; font-weight: bold;">Découvre-le ici</a>
+          <footer class="carte-foot">
+            <span class="carte-brand"><b>GANDXO</b> · <span data-i18n="cardFoot">Carte d'identité otaku</span></span>
+            <span class="carte-url" id="cardSlogan" data-i18n="cardSlogan">Ni rêve, ni illusion. Juste toi et l'univers infini des animés.</span>
+          </footer>
+        </article>
+      </div>
+
+      <div class="stage-actions">
+        <button type="button" class="btn btn-accent btn-block" id="downloadBtn" disabled data-i18n="download">Télécharger en PNG</button>
+        <p data-i18n="downloadHint">Image nette, sans filigrane. Parfait pour une story.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ACCÈS À VIE ============ -->
+  <section class="lifetime" id="lifetime" aria-labelledby="lifetimeTitle">
+    <div class="lifetime-grid">
+      <div>
+        <p class="kicker" data-i18n="lifetimeKicker">Accès à vie</p>
+        <h2 id="lifetimeTitle" data-i18n="lifetimeTitle">Débloque les fonds premium</h2>
+        <p class="lead" data-i18n="lifetimeLead">Un seul paiement. Pas d'abonnement. L'accès reste ouvert sur ton navigateur.</p>
+        <ul>
+          <li data-i18n="lifetime1">3 fonds premium : Énergie, Lune, Éclair</li>
+          <li data-i18n="lifetime2">Tous les fonds ajoutés plus tard</li>
+          <li data-i18n="lifetime3">Aucune publicité sur la page</li>
+        </ul>
+      </div>
+
+      <div class="buy">
+        <a class="btn btn-accent btn-block" id="chariowBtn" hidden rel="noopener" data-i18n="lifetimeBtn">Obtenir l'accès à vie</a>
+        <p class="price-note" id="payNote" data-i18n="lifetimePay" hidden>Paiement unique par Mobile Money ou carte bancaire, via Chariow.</p>
+
+        <p class="status" id="lifetimeStatus">
+          <span aria-hidden="true">✓</span> <span data-i18n="lifetimeActive">Accès à vie actif sur ce navigateur</span>
+        </p>
+
+        <div class="divider" id="codeDivider" data-i18n="lifetimeDivider">Tu as déjà un code</div>
+
+        <form class="code-form" id="codeForm">
+          <label class="sr-only" for="codeInput" data-i18n="lifetimeCodeLabel">Code d'accès</label>
+          <input type="text" id="codeInput" autocomplete="one-time-code" inputmode="text" data-i18n-ph="lifetimeCodePh" placeholder="OTAKU-XXXX">
+          <button type="submit" class="btn" data-i18n="lifetimeUnlock">Activer</button>
+        </form>
+        <p class="hint" id="codeMsg" data-i18n="lifetimeNote">Le code est envoyé par Chariow après le paiement. Il se garde sur ce navigateur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emplacement publicitaire : colle ton code ici. Vide, il reste invisible. -->
+  <div class="pub-slot" id="pubSlot"></div>
+
+  <footer class="site">
+    <p data-i18n="footerText">Fait par GANDXO. Générateur gratuit de cartes d'otaku.</p>
+    <div class="foot-links">
+      <a href="https://www.facebook.com/profile.php?id=100077566350367" target="_blank" rel="noopener noreferrer" data-i18n="footerFb">Facebook du créateur</a>
+      <a href="https://wa.me/qr/VSIIYLVPVFI4J1" target="_blank" rel="noopener noreferrer" data-i18n="footerWa">WhatsApp</a>
+      <span data-i18n="photoCredit">Photos : Unsplash</span>
+      <span>© <span id="year">2026</span> GANDXO</span>
+    </div>
+  </footer>
 </div>
 
-<style>
-@keyframes fadeIn {
-  from {opacity: 0; transform: translateY(20px);}
-  to {opacity: 1; transform: translateY(0);}
-}
-</style>
+<!-- ============ RECADRAGE ============ -->
+<div class="crop-modal" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+  <div class="crop-box">
+    <h3 id="cropTitle" data-i18n="cropTitle">Rogner la photo</h3>
+    <p data-i18n="cropHelp">Fais glisser pour placer la photo. Zoome si besoin.</p>
+    <div class="crop-view" id="cropView"><canvas id="cropCanvas" width="300" height="340"></canvas></div>
+    <input class="crop-zoom" type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom">
+    <div class="crop-actions">
+      <button type="button" class="btn btn-ghost" id="cropCancel" data-i18n="cropCancel">Annuler</button>
+      <button type="button" class="btn btn-accent" id="cropSave" data-i18n="cropSave">Garder ce cadrage</button>
+    </div>
+  </div>
+</div>
 
 <script>
-  window.addEventListener('load', function() {
-    const notif = document.getElementById('ebook-notif');
-    notif.style.display = 'block';
-
-    // Auto-disparition après 15 secondes
-    setTimeout(() => {
-      notif.style.display = 'none';
-    }, 15000);
-  });
+/* qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) — inliné pour tenir en un seul fichier */
+var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 </script>
-<!-- ========================== -->
-<!-- BANNIÈRE NATIVE ADSTERRA -->
-<div class="pub-native">
-  <script async="async" data-cfasync="false" src="https://pl28565775.effectivegatecpm.com/7c714853dfdb0ba235ed09b15a7eb014/invoke.js"></script>
-  <div id="container-7c714853dfdb0ba235ed09b15a7eb014"></div>
-</div>
 
-<style>
-  /* Centrer la bannière et ajouter un peu d'espace autour */
-  .pub-native {
-    text-align: center;
-    margin: 20px auto;
+<script>
+/* ============ TRADUCTIONS ============ */
+const TRAD = {
+  fr: {
+    heroTitle: "Ta carte d'otaku, en 1 minute",
+    heroSub: "Remplis le formulaire, choisis ton fond, génère et télécharge ta carte en PNG. Prête pour WhatsApp et Instagram.",
+    formTitle: "Ta carte",
+    labelPrenom: "Prénom", labelNom: "Nom", labelPerso: "Personnage préféré",
+    labelAnime: "Animé préféré", labelType: "Type", labelRang: "Rang ou titre",
+    labelCitation: "Citation (facultatif)",
+    labelLien: "Lien réseau social (facultatif)", phLien: "https://instagram.com/toncompte",
+    qrHint: "Le code QR de la carte renvoie vers ce lien. Laisse vide pour l'enlever.",
+    phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
+    phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
+    phCitation: "Je suis le plus fort parce que je le veux.",
+    statsTitle: "Statistiques", force: "Force", esprit: "Esprit", style: "Style",
+    labelPhoto: "Ta photo", crop: "Rogner la photo",
+    cropHint: "Le cadrage est gardé. Tu peux le refaire avant de générer.",
+    labelColor: "Couleur", labelBg: "Fond de carte",
+    premiumHint: "Les fonds photo et les autocollants avec un cadenas font partie de l'accès à vie.",
+    stickerTitle: "Autocollants",
+    stickerHint: "Choisis un autocollant, puis sa place sur la carte. Réservé à l'accès à vie.",
+    stickerNone: "Aucun", posTL: "Haut gauche", posTR: "Haut droite", posBR: "Bas droite",
+    stickerLocked: "Les autocollants font partie de l'accès à vie.",
+    photoCredit: "Photos : Unsplash",
+    generate: "Générer ma carte", reset: "Tout effacer",
+    download: "Télécharger en PNG", downloadHint: "Image nette, sans filigrane. Parfait pour une story.",
+    cardTag: "Carte Otaku", cardSub: "Identité de fan · GANDXO", cardFoot: "Carte d'identité otaku", avatarLabel: "Otaku",
+    rowRang: "Rang", sigLabel: "Signature", rowNom: "Nom", rowPrenom: "Prénom",
+    cardSlogan: "Ni rêve, ni illusion. Juste toi et l'univers infini des animés.",
+    ambTitle: "Ambiance", ambAuto: "Auto (d'après l'animé)", ambNone: "Aucune",
+    ambHint: "Le fond de la page et de la carte suivent ton animé.",
+    ambLocked: "Les ambiances font partie de l'accès à vie.",
+    shortForce: "FOR", shortEsprit: "ESP", shortStyle: "CHA",
+    cPerso: "Personnage", cAnime: "Animé",
+    lifetimeKicker: "Accès à vie",
+    lifetimeTitle: "Débloque les fonds premium",
+    lifetimeLead: "Un seul paiement. Pas d'abonnement. L'accès reste ouvert sur ton navigateur.",
+    lifetime1: "6 fonds photo et 6 autocollants en plus",
+    lifetime2: "Tous les fonds ajoutés plus tard",
+    lifetime3: "Aucune publicité sur la page",
+    lifetimeBtn: "Obtenir l'accès à vie",
+    lifetimePay: "Paiement unique par Mobile Money ou carte bancaire, via Chariow.",
+    lifetimeActive: "Accès à vie actif sur ce navigateur",
+    lifetimeDivider: "Tu as déjà un code",
+    lifetimeCodeLabel: "Code d'accès", lifetimeCodePh: "OTAKU-XXXX",
+    lifetimeUnlock: "Activer",
+    lifetimeNote: "Le code est envoyé par Chariow après le paiement. Il se garde sur ce navigateur.",
+    footerText: "Fait par GANDXO. Générateur gratuit de cartes d'otaku.",
+    footerFb: "Facebook du créateur", footerWa: "WhatsApp", labelLang: "Langue",
+    errRequired: "Remplis tous les champs obligatoires.", errPhoto: "Choisis d'abord une photo.",
+    errLoad: "Impossible de charger l'outil d'export. Vérifie ta connexion.",
+    errSave: "L'enregistrement a échoué. Réessaie.",
+    codeOk: "Code accepté. Fonds premium débloqués.",
+    codeBad: "Code refusé. Vérifie le code reçu de Chariow.",
+    premiumLocked: "Ce fond est réservé à l'accès à vie.",
+    cropped: "Photo recadrée."
+  },
+  en: {
+    heroTitle: "Your otaku card, in 1 minute",
+    heroSub: "Fill the form, pick a background, generate and download your card as PNG. Ready for WhatsApp and Instagram.",
+    formTitle: "Your card",
+    labelPrenom: "First name", labelNom: "Last name", labelPerso: "Favorite character",
+    labelAnime: "Favorite anime", labelType: "Type", labelRang: "Rank or title",
+    labelCitation: "Quote (optional)",
+    labelLien: "Social link (optional)", phLien: "https://instagram.com/yourhandle",
+    qrHint: "The card QR code opens this link. Leave it empty to remove the code.",
+    phPrenom: "Light", phNom: "Yagami", phPerso: "Gojo Satoru",
+    phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
+    phCitation: "I am the strongest because I want to be.",
+    statsTitle: "Stats", force: "Power", esprit: "Spirit", style: "Style",
+    labelPhoto: "Your photo", crop: "Crop the photo",
+    cropHint: "The crop is kept. You can redo it before generating.",
+    labelColor: "Color", labelBg: "Card background",
+    premiumHint: "Locked photo backgrounds and stickers are part of lifetime access.",
+    stickerTitle: "Stickers",
+    stickerHint: "Pick a sticker, then its spot on the card. Lifetime access only.",
+    stickerNone: "None", posTL: "Top left", posTR: "Top right", posBR: "Bottom right",
+    stickerLocked: "Stickers are part of lifetime access.",
+    photoCredit: "Photos: Unsplash",
+    generate: "Generate my card", reset: "Clear all",
+    download: "Download PNG", downloadHint: "Sharp image, no watermark. Great for a story.",
+    cardTag: "Otaku Card", cardSub: "Fan identity · GANDXO", cardFoot: "Otaku ID card", avatarLabel: "Otaku",
+    rowRang: "Rank", sigLabel: "Signature", rowNom: "Last name", rowPrenom: "First name",
+    cardSlogan: "No dream, no illusion. Just you and the infinite anime universe.",
+    ambTitle: "Ambience", ambAuto: "Auto (from the anime)", ambNone: "None",
+    ambHint: "The page and card background follow your anime.",
+    ambLocked: "Ambiences are part of lifetime access.",
+    shortForce: "PWR", shortEsprit: "SPR", shortStyle: "STY",
+    cPerso: "Character", cAnime: "Anime",
+    lifetimeKicker: "Lifetime access",
+    lifetimeTitle: "Unlock premium backgrounds",
+    lifetimeLead: "One payment. No subscription. Access stays open in your browser.",
+    lifetime1: "6 photo backgrounds and 6 stickers on top",
+    lifetime2: "Every background added later",
+    lifetime3: "No ads on the page",
+    lifetimeBtn: "Get lifetime access",
+    lifetimePay: "One-time payment by Mobile Money or bank card, through Chariow.",
+    lifetimeActive: "Lifetime access active in this browser",
+    lifetimeDivider: "I already have a code",
+    lifetimeCodeLabel: "Access code", lifetimeCodePh: "OTAKU-XXXX",
+    lifetimeUnlock: "Activate",
+    lifetimeNote: "Chariow sends the code after payment. It is saved in this browser.",
+    footerText: "Made by GANDXO. Free otaku card generator.",
+    footerFb: "Creator's Facebook", footerWa: "WhatsApp",
+    footerFb: "Creator's Facebook", footerWa: "WhatsApp", labelLang: "Language",
+    errRequired: "Fill in every required field.", errPhoto: "Choose a photo first.",
+    errLoad: "Could not load the export tool. Check your connection.",
+    errSave: "The download failed. Try again.",
+    codeOk: "Code accepted. Premium backgrounds unlocked.",
+    codeBad: "Code refused. Check the code Chariow sent you.",
+    premiumLocked: "This background needs lifetime access.",
+    cropped: "Photo cropped."
+  },
+  es: {
+    heroTitle: "Tu tarjeta otaku, en 1 minuto",
+    heroSub: "Rellena el formulario, elige un fondo, genera y descarga tu tarjeta en PNG. Lista para WhatsApp e Instagram.",
+    formTitle: "Tu tarjeta",
+    labelPrenom: "Nombre", labelNom: "Apellido", labelPerso: "Personaje favorito",
+    labelAnime: "Anime favorito", labelType: "Tipo", labelRang: "Rango o título",
+    labelCitation: "Frase (opcional)",
+    labelLien: "Enlace social (opcional)", phLien: "https://instagram.com/tucuenta",
+    qrHint: "El código QR de la tarjeta abre este enlace. Déjalo vacío para quitarlo.",
+    phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
+    phAnime: "Jujutsu Kaisen", phRang: "Grado especial",
+    phCitation: "Soy el más fuerte porque quiero serlo.",
+    statsTitle: "Estadísticas", force: "Fuerza", esprit: "Espíritu", style: "Estilo",
+    labelPhoto: "Tu foto", crop: "Recortar la foto",
+    cropHint: "El recorte se guarda. Puedes rehacerlo antes de generar.",
+    labelColor: "Color", labelBg: "Fondo de la tarjeta",
+    premiumHint: "Los fondos de foto y las pegatinas con candado son parte del acceso de por vida.",
+    stickerTitle: "Pegatinas",
+    stickerHint: "Elige una pegatina y su sitio en la tarjeta. Solo con el acceso de por vida.",
+    stickerNone: "Ninguna", posTL: "Arriba izquierda", posTR: "Arriba derecha", posBR: "Abajo derecha",
+    stickerLocked: "Las pegatinas son parte del acceso de por vida.",
+    photoCredit: "Fotos: Unsplash",
+    generate: "Generar mi tarjeta", reset: "Borrar todo",
+    download: "Descargar en PNG", downloadHint: "Imagen nítida, sin marca de agua. Ideal para una historia.",
+    cardTag: "Tarjeta Otaku", cardSub: "Identidad de fan · GANDXO", cardFoot: "Tarjeta de identidad otaku", avatarLabel: "Otaku",
+    rowRang: "Rango", sigLabel: "Firma", rowNom: "Apellido", rowPrenom: "Nombre",
+    cardSlogan: "Ni sueño, ni ilusión. Solo tú y el universo infinito del anime.",
+    ambTitle: "Ambiente", ambAuto: "Auto (según el anime)", ambNone: "Ninguno",
+    ambHint: "El fondo de la página y de la tarjeta siguen tu anime.",
+    ambLocked: "Los ambientes son parte del acceso de por vida.",
+    shortForce: "FUE", shortEsprit: "ESP", shortStyle: "EST",
+    cPerso: "Personaje", cAnime: "Anime",
+    lifetimeKicker: "Acceso de por vida",
+    lifetimeTitle: "Desbloquea los fondos premium",
+    lifetimeLead: "Un solo pago. Sin suscripción. El acceso queda abierto en tu navegador.",
+    lifetime1: "6 fondos de foto y 6 pegatinas más",
+    lifetime2: "Todos los fondos añadidos después",
+    lifetime3: "Sin publicidad en la página",
+    lifetimeBtn: "Obtener acceso de por vida",
+    lifetimePay: "Pago único por Mobile Money o tarjeta bancaria, con Chariow.",
+    lifetimeActive: "Acceso de por vida activo en este navegador",
+    lifetimeDivider: "Ya tengo un código",
+    lifetimeCodeLabel: "Código de acceso", lifetimeCodePh: "OTAKU-XXXX",
+    lifetimeUnlock: "Activar",
+    lifetimeNote: "Chariow envía el código después del pago. Se guarda en este navegador.",
+    footerText: "Hecho por GANDXO. Generador gratuito de tarjetas otaku.",
+    footerFb: "Facebook del creador", footerWa: "WhatsApp", labelLang: "Idioma",
+    errRequired: "Rellena todos los campos obligatorios.", errPhoto: "Elige una foto primero.",
+    errLoad: "No se pudo cargar la herramienta de exportación. Revisa tu conexión.",
+    errSave: "La descarga falló. Inténtalo otra vez.",
+    codeOk: "Código aceptado. Fondos premium desbloqueados.",
+    codeBad: "Código rechazado. Revisa el código que te envió Chariow.",
+    premiumLocked: "Este fondo necesita el acceso de por vida.",
+    cropped: "Foto recortada."
+  },
+  fil: {
+    heroTitle: "Ang iyong otaku card, sa 1 minuto",
+    heroSub: "Punan ang form, pumili ng background, i-generate at i-download ang card sa PNG. Para sa WhatsApp at Instagram.",
+    formTitle: "Iyong card",
+    labelPrenom: "Pangalan", labelNom: "Apelyido", labelPerso: "Paboritong tauhan",
+    labelAnime: "Paboritong anime", labelType: "Uri", labelRang: "Ranggo o titulo",
+    labelCitation: "Quote (opsyonal)",
+    labelLien: "Link ng social media (opsyonal)", phLien: "https://instagram.com/accountmo",
+    qrHint: "Binubuksan ng QR code ng card ang link na ito. Iwanang blangko para alisin ito.",
+    phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
+    phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
+    phCitation: "Pinakamalakas ako dahil gusto ko.",
+    statsTitle: "Stats", force: "Lakas", esprit: "Isip", style: "Estilo",
+    labelPhoto: "Iyong larawan", crop: "I-crop ang larawan",
+    cropHint: "Naitatabi ang crop. Puwede mong gawin muli bago mag-generate.",
+    labelColor: "Kulay", labelBg: "Background ng card",
+    premiumHint: "Ang mga photo background at sticker na may kandado ay kasama sa lifetime access.",
+    stickerTitle: "Mga sticker",
+    stickerHint: "Pumili ng sticker, tapos ang lugar nito sa card. Para sa lifetime access lang.",
+    stickerNone: "Wala", posTL: "Taas kaliwa", posTR: "Taas kanan", posBR: "Baba kanan",
+    stickerLocked: "Kasama sa lifetime access ang mga sticker.",
+    photoCredit: "Mga larawan: Unsplash",
+    generate: "I-generate ang card", reset: "Burahin lahat",
+    download: "I-download sa PNG", downloadHint: "Matalas na larawan, walang watermark. Bagay sa story.",
+    cardTag: "Otaku Card", cardSub: "Pagkakakilanlan ng fan · GANDXO", cardFoot: "Otaku ID card", avatarLabel: "Otaku",
+    rowRang: "Ranggo", sigLabel: "Lagda", rowNom: "Apelyido", rowPrenom: "Pangalan",
+    cardSlogan: "Walang pangarap, walang ilusyon. Ikaw at ang walang hanggang mundo ng anime.",
+    ambTitle: "Ambiance", ambAuto: "Auto (base sa anime)", ambNone: "Wala",
+    ambHint: "Sumusunod sa anime mo ang background ng page at card.",
+    ambLocked: "Kasama sa lifetime access ang ambiance.",
+    shortForce: "LAK", shortEsprit: "ISP", shortStyle: "EST",
+    cPerso: "Tauhan", cAnime: "Anime",
+    lifetimeKicker: "Lifetime access",
+    lifetimeTitle: "I-unlock ang premium backgrounds",
+    lifetimeLead: "Isang bayad lang. Walang subscription. Bukas ang access sa browser mo.",
+    lifetime1: "6 photo background at 6 sticker",
+    lifetime2: "Lahat ng idadagdag na background",
+    lifetime3: "Walang ads sa page",
+    lifetimeBtn: "Kunin ang lifetime access",
+    lifetimePay: "Isang bayad sa Mobile Money o bank card, sa Chariow.",
+    lifetimeActive: "Aktibo ang lifetime access sa browser na ito",
+    lifetimeDivider: "May code na ako",
+    lifetimeCodeLabel: "Access code", lifetimeCodePh: "OTAKU-XXXX",
+    lifetimeUnlock: "I-activate",
+    lifetimeNote: "Ipinapadala ng Chariow ang code pagkatapos ng bayad. Naitatabi ito sa browser na ito.",
+    footerText: "Gawa ni GANDXO. Libreng otaku card generator.",
+    footerFb: "Facebook ng creator", footerWa: "WhatsApp", labelLang: "Wika",
+    errRequired: "Punan ang lahat ng kailangang field.", errPhoto: "Pumili muna ng larawan.",
+    errLoad: "Hindi ma-load ang export tool. Suriin ang koneksyon.",
+    errSave: "Nabigo ang download. Subukan muli.",
+    codeOk: "Tinanggap ang code. Bukas na ang premium backgrounds.",
+    codeBad: "Tinanggihan ang code. Suriin ang code mula sa Chariow.",
+    premiumLocked: "Kailangan ng lifetime access ang background na ito.",
+    cropped: "Na-crop ang larawan."
+  },
+  mg: {
+    heroTitle: "Ny karatra otaku anao, ao anatin'ny 1 minitra",
+    heroSub: "Fenoy ny taratasy, safidio ny ambadika, avoahy ary alaivo amin'ny PNG ny karatrao. Vonona ho an'ny WhatsApp sy Instagram.",
+    formTitle: "Ny karatrao",
+    labelPrenom: "Anarana", labelNom: "Fisandratana", labelPerso: "Tantara tianao",
+    labelAnime: "Anime tianao", labelType: "Karazana", labelRang: "Laharana na anarana",
+    labelCitation: "Teny (tsy voatery)",
+    labelLien: "Rohy sosialy (tsy voatery)", phLien: "https://instagram.com/kaontinao",
+    qrHint: "Mamoha ity rohy ity ny kaody QR ao amin'ny karatra. Avelao foana raha tsy tianao.",
+    phPrenom: "Exaucé", phNom: "Obaguidi", phPerso: "Gojo Satoru",
+    phAnime: "Jujutsu Kaisen", phRang: "Special Grade",
+    phCitation: "Izaho no matanjaka indrindra satria tiako.",
+    statsTitle: "Antontanisa", force: "Hery", esprit: "Saina", style: "Fomba",
+    labelPhoto: "Ny sarinao", crop: "Hetezo ny sary",
+    cropHint: "Voatahiry ny fanetezana. Afaka manao indray ianao alohan'ny famoahana.",
+    labelColor: "Loko", labelBg: "Ambadiky ny karatra",
+    premiumHint: "Ny ambadika sary sy ny sticker misy lakile dia anisan'ny fidirana mandritra ny fiainana.",
+    stickerTitle: "Sticker",
+    stickerHint: "Safidio ny sticker, ary ny toerany amin'ny karatra. Ho an'ny fidirana mandritra ny fiainana.",
+    stickerNone: "Tsy misy", posTL: "Ambony havia", posTR: "Ambony havanana", posBR: "Ambany havanana",
+    stickerLocked: "Anisan'ny fidirana mandritra ny fiainana ny sticker.",
+    photoCredit: "Sary: Unsplash",
+    generate: "Avoahy ny karatra", reset: "Fafao daholo",
+    download: "Alaivo PNG", downloadHint: "Sary maranitra, tsy misy marika. Tsara ho story.",
+    cardTag: "Karatra Otaku", cardSub: "Maha-olona mpankafy · GANDXO", cardFoot: "Karapanondro otaku", avatarLabel: "Otaku",
+    rowRang: "Laharana", sigLabel: "Sonia", rowNom: "Fisandratana", rowPrenom: "Anarana",
+    cardSlogan: "Tsy nofy, tsy fitaka. Hianao sy ny anime rehetra.",
+    ambTitle: "Ambiance", ambAuto: "Auto (araka ny anime)", ambNone: "Tsy misy",
+    ambHint: "Manaraka ny anime ny ambadiky ny pejy sy ny karatra.",
+    ambLocked: "Anisan'ny fidirana mandritra ny fiainana ny ambiance.",
+    shortForce: "HER", shortEsprit: "SAI", shortStyle: "FOM",
+    cPerso: "Tantara", cAnime: "Anime",
+    lifetimeKicker: "Fidirana mandritra ny fiainana",
+    lifetimeTitle: "Vohay ny ambadika premium",
+    lifetimeLead: "Fandoavana indray mandeha. Tsy misy abonnement. Mijanona misokatra ao amin'ny navigateur.",
+    lifetime1: "Ambadika sary 6 sy sticker 6 fanampiny",
+    lifetime2: "Ny ambadika rehetra hatoviana",
+    lifetime3: "Tsy misy dokam-barotra",
+    lifetimeBtn: "Hahazo fidirana mandritra ny fiainana",
+    lifetimePay: "Fandoavana indray mandeha amin'ny Mobile Money na karatra banky, amin'ny Chariow.",
+    lifetimeActive: "Mavitrika ny fidirana mandritra ny fiainana",
+    lifetimeDivider: "Manana kaody aho",
+    lifetimeCodeLabel: "Kaody fidirana", lifetimeCodePh: "OTAKU-XXXX",
+    lifetimeUnlock: "Alefaso",
+    lifetimeNote: "Ny Chariow no mandefa ny kaody aorian'ny fandoavana. Tehirizina eto amin'ity navigateur ity.",
+    footerText: "Nataon'i GANDXO. Mpanamboatra karatra otaku maimaim-poana.",
+    footerFb: "Facebook an'ny mpamorona", footerWa: "WhatsApp", labelLang: "Fiteny",
+    errRequired: "Fenoy ny saha rehetra ilaina.", errPhoto: "Safidio aloha ny sary.",
+    errLoad: "Tsy afaka nampiditra ny fitaovana fanovana. Jereo ny fifandraisana.",
+    errSave: "Tsy nahomby ny fampidinana. Andramo indray.",
+    codeOk: "Nekena ny kaody. Vohana ny ambadika premium.",
+    codeBad: "Nolavina ny kaody. Jereo ny kaody avy amin'ny Chariow.",
+    premiumLocked: "Mila fidirana mandritra ny fiainana ity ambadika ity.",
+    cropped: "Voakapa ny sary."
+  },
+  ar: {
+    heroTitle: "بطاقتك الأوتاكو في دقيقة",
+    heroSub: "املأ الاستمارة، اختر الخلفية، أنشئ بطاقتك ونزّلها بصيغة PNG. جاهزة لواتساب وإنستغرام.",
+    formTitle: "بطاقتك",
+    labelPrenom: "الاسم الأول", labelNom: "اسم العائلة", labelPerso: "الشخصية المفضلة",
+    labelAnime: "الأنمي المفضل", labelType: "النوع", labelRang: "الرتبة أو اللقب",
+    labelCitation: "اقتباس (اختياري)",
+    labelLien: "رابط شبكة اجتماعية (اختياري)", phLien: "https://instagram.com/hisabak",
+    qrHint: "يفتح رمز QR على البطاقة هذا الرابط. اتركه فارغًا لإزالته.",
+    phPrenom: "إكسوسي", phNom: "أوباغيدي", phPerso: "غوجو ساتورو",
+    phAnime: "جوجوتسو كايسن", phRang: "الدرجة الخاصة",
+    phCitation: "أنا الأقوى لأنني أريد ذلك.",
+    statsTitle: "الإحصاءات", force: "القوة", esprit: "الروح", style: "الأسلوب",
+    labelPhoto: "صورتك", crop: "قص الصورة",
+    cropHint: "يُحفظ القص. يمكنك إعادته قبل الإنشاء.",
+    labelColor: "اللون", labelBg: "خلفية البطاقة",
+    premiumHint: "خلفيات الصور والملصقات ذات القفل جزء من الوصول مدى الحياة.",
+    stickerTitle: "ملصقات",
+    stickerHint: "اختر ملصقًا ثم مكانه على البطاقة. خاص بالوصول مدى الحياة.",
+    stickerNone: "بدون", posTL: "أعلى اليسار", posTR: "أعلى اليمين", posBR: "أسفل اليمين",
+    stickerLocked: "الملصقات جزء من الوصول مدى الحياة.",
+    photoCredit: "الصور: Unsplash",
+    generate: "أنشئ بطاقتي", reset: "امسح الكل",
+    download: "نزّل بصيغة PNG", downloadHint: "صورة واضحة بدون علامة مائية. مناسبة للستوري.",
+    cardTag: "بطاقة أوتاكو", cardSub: "هوية المعجب · GANDXO", cardFoot: "بطاقة هوية أوتاكو", avatarLabel: "أوتاكو",
+    rowRang: "الرتبة", sigLabel: "التوقيع", rowNom: "اسم العائلة", rowPrenom: "الاسم الأول",
+    cardSlogan: "لا حلم ولا وهم. فقط أنت والكون اللامتناهي للأنمي.",
+    ambTitle: "الأجواء", ambAuto: "تلقائي (حسب الأنمي)", ambNone: "بدون",
+    ambHint: "خلفية الصفحة والبطاقة تتبع الأنمي.",
+    ambLocked: "الأجواء جزء من الوصول مدى الحياة.",
+    shortForce: "قوة", shortEsprit: "روح", shortStyle: "أسلوب",
+    cPerso: "الشخصية", cAnime: "الأنمي",
+    lifetimeKicker: "وصول مدى الحياة",
+    lifetimeTitle: "افتح الخلفيات المميزة",
+    lifetimeLead: "دفعة واحدة. بدون اشتراك. يبقى الوصول مفتوحًا في متصفحك.",
+    lifetime1: "6 خلفيات صور و6 ملصقات إضافية",
+    lifetime2: "كل الخلفيات المضافة لاحقًا",
+    lifetime3: "بدون إعلانات في الصفحة",
+    lifetimeBtn: "احصل على الوصول مدى الحياة",
+    lifetimePay: "دفعة واحدة عبر Mobile Money أو بطاقة بنكية، عن طريق Chariow.",
+    lifetimeActive: "الوصول مدى الحياة مفعّل في هذا المتصفح",
+    lifetimeDivider: "لدي رمز بالفعل",
+    lifetimeCodeLabel: "رمز الوصول", lifetimeCodePh: "OTAKU-XXXX",
+    lifetimeUnlock: "تفعيل",
+    lifetimeNote: "يرسل Chariow الرمز بعد الدفع. يُحفظ في هذا المتصفح.",
+    footerText: "من صنع GANDXO. مولّد بطاقات أوتاكو مجاني.",
+    footerFb: "فيسبوك المنشئ", footerWa: "واتساب", labelLang: "اللغة",
+    errRequired: "املأ كل الحقول المطلوبة.", errPhoto: "اختر صورة أولًا.",
+    errLoad: "تعذر تحميل أداة التصدير. تحقق من الاتصال.",
+    errSave: "فشل التنزيل. حاول مرة أخرى.",
+    codeOk: "تم قبول الرمز. تم فتح الخلفيات المميزة.",
+    codeBad: "تم رفض الرمز. تحقق من الرمز من Chariow.",
+    premiumLocked: "هذه الخلفية تحتاج الوصول مدى الحياة.",
+    cropped: "تم قص الصورة."
+  }
+};
+
+/* ============ DONNÉES ============ */
+const FONDS = [
+  { id: "neon",       file: "fonds/neon.svg",       name: { fr: "Néon", en: "Neon", es: "Neón", fil: "Neon", mg: "Neon", ar: "نيون" }, premium: false },
+  { id: "crepuscule", file: "fonds/crepuscule.svg", name: { fr: "Crépuscule", en: "Sunset", es: "Ocaso", fil: "Sunset", mg: "Masoandro", ar: "الغروب" }, premium: false },
+  { id: "cerisiers",  file: "fonds/cerisiers.svg",  name: { fr: "Cerisiers", en: "Cherry", es: "Cerezos", fil: "Cherry", mg: "Serizy", ar: "الكرز" }, premium: false },
+  { id: "energie",    file: "fonds/energie.svg",    name: { fr: "Énergie", en: "Energy", es: "Energía", fil: "Enerhiya", mg: "Hery", ar: "الطاقة" }, premium: true },
+  { id: "lune",       file: "fonds/lune.svg",       name: { fr: "Lune", en: "Moon", es: "Luna", fil: "Buwan", mg: "Volana", ar: "القمر" }, premium: true },
+  { id: "eclair",     file: "fonds/eclair.svg",     name: { fr: "Éclair", en: "Lightning", es: "Rayo", fil: "Kidlat", mg: "Helatra", ar: "البرق" }, premium: true },
+  // Photos Unsplash — fichiers locaux, chargés au clic. Crédits dans le pied de page.
+  { id: "shibuya", file: "fonds/photo-shibuya.jpg", thumb: "fonds/photo-shibuya-t.jpg", photo: true, credit: "Jezael Melgoza", name: { fr: "Shibuya", en: "Shibuya", es: "Shibuya", fil: "Shibuya", mg: "Shibuya", ar: "شيبويا" }, premium: true },
+  { id: "ruelle",  file: "fonds/photo-ruelle.jpg",  thumb: "fonds/photo-ruelle-t.jpg",  photo: true, credit: "Alex Knight",     name: { fr: "Ruelle", en: "Alley", es: "Callejón", fil: "Eskinita", mg: "Lalana", ar: "زقاق" }, premium: true },
+  { id: "sakura",  file: "fonds/photo-sakura.jpg",  thumb: "fonds/photo-sakura-t.jpg",  photo: true, credit: "Zhaoli JIN",      name: { fr: "Sakura", en: "Sakura", es: "Sakura", fil: "Sakura", mg: "Sakura", ar: "ساكورا" }, premium: true },
+  { id: "etoiles", file: "fonds/photo-etoiles.jpg", thumb: "fonds/photo-etoiles-t.jpg", photo: true, credit: "Benjamin Voros",  name: { fr: "Étoiles", en: "Stars", es: "Estrellas", fil: "Bituin", mg: "Kintana", ar: "نجوم" }, premium: true },
+  { id: "ruevide", file: "fonds/photo-ruevide.jpg", thumb: "fonds/photo-ruevide-t.jpg", photo: true, credit: "Ian Valerio",     name: { fr: "Rue vide", en: "Empty street", es: "Calle vacía", fil: "Walang tao", mg: "Lalana foana", ar: "شارع فارغ" }, premium: true },
+  { id: "train",   file: "fonds/photo-train.jpg",   thumb: "fonds/photo-train-t.jpg",   photo: true, credit: "Andre Benz",      name: { fr: "Train", en: "Train", es: "Tren", fil: "Tren", mg: "Fiaran-dalamby", ar: "قطار" }, premium: true }
+];
+
+const COULEURS = [
+  ["#00e6e6", "Cyan"], ["#ff2d95", "Rose"], ["#8a2be2", "Violet"], ["#1e90ff", "Bleu"],
+  ["#00c46a", "Vert"], ["#ffd700", "Or"], ["#ff5c38", "Orange"], ["#ff3c3c", "Rouge"],
+  ["#e6e6fa", "Lavande"], ["#ffb6c1", "Rose clair"], ["#2e8b57", "Vert foncé"], ["#c71585", "Fuchsia"],
+  // Couleurs de la première version d'Exaucé
+  ["#ff69b4", "Rose vif"], ["#ffa500", "Orange clair"], ["#ffff00", "Jaune"], ["#00ff00", "Vert vif"],
+  ["#00ced1", "Turquoise"], ["#808080", "Gris"], ["#00bfff", "Bleu ciel"]
+];
+
+// Chibis : petits personnages SVG maison, aucune image externe.
+const YEUX = `<circle cx="26.5" cy="24" r="3.4" fill="#171720"/><circle cx="37.5" cy="24" r="3.4" fill="#171720"/><circle cx="27.6" cy="22.9" r="1.2" fill="#fff"/><circle cx="38.6" cy="22.9" r="1.2" fill="#fff"/><path d="M28.5 30.5q3.5 2.6 7 0" stroke="#171720" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+const TETE = `<circle cx="32" cy="23" r="15" fill="#ffe1cc"/>`;
+const svg = (inner) => `<svg viewBox="0 0 64 64">${inner}</svg>`;
+const CORPS = (a) => `<rect x="23" y="40" width="18" height="15" rx="7" fill="${a}"/><rect x="26" y="54" width="5" height="6" rx="2.5" fill="#23232e"/><rect x="33" y="54" width="5" height="6" rx="2.5" fill="#23232e"/>`;
+
+const STICKERS = [
+  { id: "ninja", name: { fr: "Ninja", en: "Ninja", es: "Ninja", fil: "Ninja", mg: "Ninja", ar: "نينجا" },
+    svg: (a) => svg(TETE + `<path d="M17 23a15 15 0 0 1 30 0v1H17z" fill="#23232e"/><path d="M17.5 27h29v7a14.5 14.5 0 0 1-29 0z" fill="#23232e"/>` + YEUX + `<rect x="15" y="17.5" width="34" height="5" rx="2.5" fill="${a}"/><path d="M47 18l9 3-7 5z" fill="${a}"/>` + CORPS("#23232e") + `<path d="M32 40v15" stroke="${a}" stroke-width="3"/>`) },
+  { id: "titan", name: { fr: "Chasseur de titans", en: "Titan hunter", es: "Cazador de titanes", fil: "Mangangaso ng titan", mg: "Mpihaza titan", ar: "صائد العمالقة" },
+    svg: (a) => svg(TETE + `<path d="M17 23a15 15 0 0 1 30 0v3l-6-2-6 3-6-3-6 3-6-2z" fill="#5a3a22"/>` + YEUX + `<path d="M20 41c0-6 5-9 12-9s12 3 12 9l-2 15H22z" fill="${a}"/><path d="M45 42l11-17 3 2-11 17z" fill="#cbd5e1" stroke="#fff" stroke-width="1.4"/><rect x="26" y="54" width="5" height="6" rx="2.5" fill="#23232e"/><rect x="33" y="54" width="5" height="6" rx="2.5" fill="#23232e"/>`) },
+  { id: "pirate", name: { fr: "Pirate", en: "Pirate", es: "Pirata", fil: "Pirata", mg: "Piraty", ar: "قرصان" },
+    svg: (a) => svg(TETE + YEUX + `<ellipse cx="32" cy="12" rx="21" ry="5.5" fill="#f2c14e"/><path d="M20 12a12 12 0 0 1 24 0z" fill="#f2c14e"/><rect x="19" y="10.5" width="26" height="4" fill="#c0392b"/>` + CORPS(a) + `<path d="M23 40h18v4H23z" fill="#c0392b"/>`) },
+  { id: "sabreur", name: { fr: "Sabreur", en: "Swordsman", es: "Espadachín", fil: "Mananabas", mg: "Mpiady sabatra", ar: "سياف" },
+    svg: (a) => svg(TETE + `<path d="M17 23a15 15 0 0 1 30 0v2c-4-3-8-4-15-4s-11 1-15 4z" fill="#1f2937"/>` + YEUX + CORPS(a) + `<path d="M44 46l14-22 3 2-14 22z" fill="#e5e7eb" stroke="#fff" stroke-width="1.2"/><rect x="42" y="45" width="7" height="3" rx="1.5" fill="#111" transform="rotate(-58 45 46)"/>`) },
+  { id: "magicien", name: { fr: "Magicien", en: "Wizard", es: "Mago", fil: "Mago", mg: "Mpamosavy", ar: "ساحر" },
+    svg: (a) => svg(TETE + YEUX + `<path d="M32 2l14 22H18z" fill="#3b2a6b"/><rect x="13" y="22" width="38" height="5" rx="2.5" fill="#3b2a6b"/><path d="M32 10l1.6 3.6 3.9.4-3 2.6.9 3.8-3.4-2-3.4 2 .9-3.8-3-2.6 3.9-.4z" fill="#ffd700"/>` + CORPS(a)) },
+  { id: "eleve", name: { fr: "Lycéen", en: "Student", es: "Estudiante", fil: "Estudyante", mg: "Mpianatra", ar: "تلميذ" },
+    svg: (a) => svg(TETE + `<path d="M17 23a15 15 0 0 1 30 0v4c-5-4-9-5-15-5s-10 1-15 5z" fill="#2b2b33"/>` + YEUX + CORPS(a) + `<path d="M32 40l-3 6 3 4 3-4z" fill="#fff"/>`) },
+  { id: "samurai", name: { fr: "Samouraï", en: "Samurai", es: "Samurái", fil: "Samurai", mg: "Samorai", ar: "ساموراي" },
+    svg: (a) => svg(TETE + YEUX + `<path d="M15 22c0-10 8-16 17-16s17 6 17 16z" fill="#2b2b33"/><path d="M15 20h34v4H15z" fill="${a}"/><path d="M22 8l-8-6 2 9zM42 8l8-6-2 9z" fill="${a}"/>` + CORPS(a)) },
+  { id: "combattant", name: { fr: "Combattant", en: "Fighter", es: "Luchador", fil: "Mang-aaway", mg: "Mpiady", ar: "مقاتل" },
+    svg: (a) => svg(TETE + `<path d="M17 22a15 15 0 0 1 30 0v1H17z" fill="#3b2a1a"/>` + YEUX + `<rect x="15" y="18" width="34" height="4" rx="2" fill="${a}"/>` + CORPS(a) + `<circle cx="20" cy="47" r="5" fill="#e11d48"/><circle cx="44" cy="47" r="5" fill="#e11d48"/>`) },
+  { id: "chat", name: { fr: "Chat", en: "Cat", es: "Gato", fil: "Pusa", mg: "Saka", ar: "قطة" },
+    svg: (a) => svg(`<path d="M17 20l2-12 10 7zM47 20l-2-12-10 7z" fill="${a}"/><circle cx="32" cy="24" r="15" fill="#fff3e0"/>` + YEUX + `<path d="M30 29l2 2 2-2z" fill="#e11d48"/>` + CORPS(a) + `<path d="M41 52c8 0 10-6 6-10" stroke="${a}" stroke-width="4" fill="none" stroke-linecap="round"/>`) },
+  { id: "robot", name: { fr: "Robot", en: "Robot", es: "Robot", fil: "Robot", mg: "Robot", ar: "روبوت" },
+    svg: (a) => svg(`<rect x="17" y="10" width="30" height="26" rx="8" fill="#cbd5e1"/><rect x="22" y="17" width="20" height="10" rx="4" fill="#171720"/><circle cx="27" cy="22" r="2.6" fill="${a}"/><circle cx="37" cy="22" r="2.6" fill="${a}"/><path d="M32 10V4" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="32" cy="3.5" r="2.5" fill="${a}"/><rect x="23" y="40" width="18" height="15" rx="5" fill="${a}"/><rect x="26" y="54" width="5" height="6" rx="2" fill="#475569"/><rect x="33" y="54" width="5" height="6" rx="2" fill="#475569"/>`) }
+];
+
+/* ============ AMBIANCES D'ANIMÉ ============ */
+const svgUrl = (s) => "data:image/svg+xml," + encodeURIComponent(s).replace(/'/g, "%27");
+
+const AMBIANCES = [
+  { id: "aot", name: "Attaque des Titans", match: ["attaque des titans", "attack on titan", "shingeki", "aot"],
+    chars: ["eren", "levi", "mikasa", "armin", "erwin"], genres: ["shonen", "seinen"], chibis: ["titan", "samurai", "combattant"],
+    bg: ["#1b130e", "#3a2418"], glow: "rgba(208,107,74,.30)",
+    line: { fr: "Derrière les murs", en: "Behind the walls", es: "Tras los muros", fil: "Sa likod ng pader", mg: "Ao ambadiky ny rindrina", ar: "خلف الأسوار" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#e0b090' stroke-opacity='.5' stroke-width='2'><path d='M0 30h120M0 60h120M0 90h120M0 120h120'/><path d='M0 0v30M40 0v30M80 0v30M20 30v30M60 30v30M100 30v30M0 60v30M40 60v30M80 60v30M20 90v30M60 90v30M100 90v30'/></g><path d='M92 12c-6 0-10 5-10 11s4 10 10 10 10-4 10-10-4-11-10-11zm-4 8h2v3h-2zm6 0h2v3h-2zm-6 6h10v2H88z' fill='#e0b090' fill-opacity='.45'/></svg>`) },
+  { id: "demon", name: "Demon Slayer", match: ["demon slayer", "kimetsu", "demon slayer: kimetsu"],
+    chars: ["tanjiro", "nezuko", "zenitsu", "inosuke"], genres: ["shonen"], chibis: ["sabreur", "ninja", "eleve"],
+    bg: ["#170b10", "#3d1119"], glow: "rgba(255,138,61,.25)",
+    line: { fr: "Souffle de flamme", en: "Flame breath", es: "Aliento de llama", fil: "Hininga ng apoy", mg: "Fofon'afo", ar: "نفس اللهب" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='#ff8a3d' fill-opacity='.45'><path d='M18 120c-10-16 0-22 4-34 3 9 9 11 9 20 4-5 4-12 2-17 12 12 14 21 7 31z'/><path d='M78 120c-10-16 0-22 4-34 3 9 9 11 9 20 4-5 4-12 2-17 12 12 14 21 7 31z'/></g><g fill='#ffd166' fill-opacity='.5'><circle cx='40' cy='40' r='2'/><circle cx='100' cy='30' r='2'/><circle cx='70' cy='70' r='1.6'/></g></svg>`) },
+  { id: "one", name: "One Piece", match: ["one piece", "onepiece"],
+    chars: ["luffy", "zoro", "nami", "sanji", "ace"], genres: ["shonen"], chibis: ["pirate", "sabreur", "combattant"],
+    bg: ["#04202e", "#0a4a63"], glow: "rgba(127,211,232,.25)",
+    line: { fr: "Vers le grand large", en: "To the open sea", es: "Hacia el mar abierto", fil: "Tungo sa laot", mg: "Mankany an-dranomasina", ar: "نحو البحر الواسع" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#7fd3e8' stroke-opacity='.5' stroke-width='3'><path d='M0 30q15-12 30 0t30 0 30 0 30 0'/><path d='M0 60q15-12 30 0t30 0 30 0 30 0'/><path d='M0 90q15-12 30 0t30 0 30 0 30 0'/></g></svg>`) },
+  { id: "naruto", name: "Naruto", match: ["naruto", "shippuden"],
+    chars: ["naruto", "sasuke", "sakura", "kakashi", "itachi"], genres: ["shonen"], chibis: ["ninja", "combattant", "samurai"],
+    bg: ["#241304", "#5a2a0a"], glow: "rgba(245,158,11,.25)",
+    line: { fr: "La voie du ninja", en: "The ninja way", es: "El camino ninja", fil: "Ang daan ng ninja", mg: "Ny lalan'ny ninja", ar: "طريق النينجا" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#f59e0b' stroke-opacity='.5' stroke-width='3'><path d='M30 30a14 14 0 1 1 14 14 9 9 0 1 1-9-9 4 4 0 1 1 4 4'/><path d='M90 90a14 14 0 1 1 14 14 9 9 0 1 1-9-9 4 4 0 1 1 4 4'/></g></svg>`) },
+  { id: "jjk", name: "Jujutsu Kaisen", match: ["jujutsu", "jjk"],
+    chars: ["gojo", "yuji", "megumi", "nobara", "sukuna"], genres: ["shonen"], chibis: ["combattant", "eleve", "sabreur"],
+    bg: ["#0d0b16", "#2a1145"], glow: "rgba(167,139,250,.28)",
+    line: { fr: "Énergie maudite", en: "Cursed energy", es: "Energía maldita", fil: "Sumpang enerhiya", mg: "Hery voaozona", ar: "الطاقة الملعونة" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#a78bfa' stroke-opacity='.5' stroke-width='2.5'><circle cx='30' cy='30' r='18'/><circle cx='30' cy='30' r='10'/><path d='M30 12v36M12 30h36'/><path d='M90 90l8-14 4 10 8-16'/></g></svg>`) },
+  { id: "mha", name: "My Hero Academia", match: ["my hero", "boku no hero", "mha"],
+    chars: ["deku", "midoriya", "bakugo", "todoroki", "all might"], genres: ["shonen"], chibis: ["combattant", "robot", "eleve"],
+    bg: ["#0b1226", "#142a63"], glow: "rgba(251,191,36,.22)",
+    line: { fr: "Plus fort que tout", en: "Stronger than all", es: "Más fuerte que todo", fil: "Mas malakas sa lahat", mg: "Matanjaka noho ny rehetra", ar: "أقوى من الجميع" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='#fbbf24' fill-opacity='.5'><path d='M34 8 14 44h14l-4 24 22-34H32z'/><path d='M94 68 74 104h14l-4 24 22-34H92z'/></g></svg>`) },
+  { id: "tokyo", name: "Tokyo Revengers", match: ["tokyo revengers", "tokyo revenger"],
+    chars: ["takemichi", "mikey", "draken", "chifuyu"], genres: ["shonen", "seinen"], chibis: ["eleve", "combattant", "ninja"],
+    bg: ["#141420", "#2b2b3a"], glow: "rgba(244,114,182,.25)",
+    line: { fr: "Roi de Tokyo", en: "King of Tokyo", es: "Rey de Tokio", fil: "Hari ng Tokyo", mg: "Mpanjakan'i Tokyo", ar: "ملك طوكيو" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#f472b6' stroke-opacity='.45' stroke-width='2'><path d='M0 100h120M10 100V60h20v40M40 100V40h24v60M74 100V70h18v30M100 100V50h14v50'/><path d='M0 20h120' stroke='#93c5fd'/></g></svg>`) },
+  { id: "chainsaw", name: "Chainsaw Man", match: ["chainsaw", "tronconneuse"],
+    chars: ["denji", "power", "makima", "aki"], genres: ["seinen", "shonen"], chibis: ["combattant", "robot", "sabreur"],
+    bg: ["#160a0a", "#3f1010"], glow: "rgba(248,113,113,.25)",
+    line: { fr: "Tronçonneuse en main", en: "Chainsaw in hand", es: "Motosierra en mano", fil: "Chainsaw sa kamay", mg: "Tronçonneuse eny an-tanana", ar: "المنشار في اليد" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#f87171' stroke-opacity='.55' stroke-width='3'><path d='M0 20l10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10'/><path d='M0 80l10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10'/></g></svg>`) },
+  { id: "bleach", name: "Bleach", match: ["bleach"],
+    chars: ["ichigo", "rukia", "aizen", "renji"], genres: ["shonen"], chibis: ["sabreur", "samurai", "magicien"],
+    bg: ["#0a1220", "#16295e"], glow: "rgba(147,197,253,.25)",
+    line: { fr: "Lame de faucheur", en: "Reaper's blade", es: "Hoja de segador", fil: "Talim ng reaper", mg: "Sabatry ny mpitondra fanahy", ar: "نصل الحاصد" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g stroke='#93c5fd' stroke-opacity='.5' stroke-width='3'><path d='M10 110 70 10M50 110 110 10M-20 80 30 0'/></g></svg>`) },
+  { id: "death", name: "Death Note", match: ["death note", "deathnote"],
+    chars: ["light", "yagami", "l", "ryuk", "misa"], genres: ["seinen", "shonen"], chibis: ["eleve", "magicien", "robot"],
+    bg: ["#0a0a0c", "#222228"], glow: "rgba(229,231,235,.18)",
+    line: { fr: "Un nom dans le cahier", en: "A name in the notebook", es: "Un nombre en el cuaderno", fil: "Isang pangalan sa kuwaderno", mg: "Anarana ao anatin'ny kahie", ar: "اسم في الدفتر" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#e5e7eb' stroke-opacity='.4' stroke-width='2'><path d='M0 20h120M0 40h120M0 60h120M0 80h120M0 100h120'/><path d='M30 30v30M15 45h30' stroke-width='3'/></g></svg>`) },
+  { id: "autre", name: "Autre", match: [],
+    chars: [], genres: [], chibis: [],
+    bg: ["#0b0b12", "#1b1b2a"], glow: "rgba(255,255,255,.10)",
+    line: { fr: "Ton propre univers", en: "Your own universe", es: "Tu propio universo", fil: "Sarili mong mundo", mg: "Ny tontolonao manokana", ar: "عالمك الخاص" },
+    motif: svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='#fff' fill-opacity='.35'><circle cx='20' cy='20' r='2'/><circle cx='70' cy='50' r='2'/><circle cx='40' cy='90' r='2'/><circle cx='100' cy='100' r='2'/></g></svg>`) }
+];
+
+const LS_KEY = "otakuLifetime";
+const $ = (s) => document.querySelector(s);
+
+// Avatar vide : SVG intégré, aucun appel réseau
+const PHOTO_VIDE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 170'%3E%3Crect width='150' height='170' fill='%2314141f'/%3E%3Ccircle cx='75' cy='66' r='27' fill='%233d3d52'/%3E%3Cpath d='M27 170c0-28 21-48 48-48s48 20 48 48z' fill='%233d3d52'/%3E%3C/svg%3E";
+
+const state = {
+  lang: "fr",
+  accent: "#00e6e6",
+  fond: "",
+  sticker: "",        // id de l'autocollant posé sur la carte
+  stickerPos: "br",   // tl | tr | br
+  photo: null,        // dataURL recadrée
+  generated: false,
+  lien: "",
+  lifetime: false,
+  ambiance: "auto"    // auto | none | id d'ambiance
+};
+
+/* ============ LANGUE ============ */
+function t(key) { return (TRAD[state.lang] && TRAD[state.lang][key]) || TRAD.fr[key] || key; }
+
+function appliquerLangue(lang) {
+  state.lang = TRAD[lang] ? lang : "fr";
+  const d = TRAD[state.lang];
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.dataset.i18n;
+    if (d[k]) el.textContent = d[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+    const k = el.dataset.i18nPh;
+    if (d[k]) el.placeholder = d[k];
+  });
+  // Le titre du hero garde le mot coloré
+  if (state.lang === "fr") {
+    $(".hero h1").innerHTML = "Ta <em>carte</em> d'otaku, en 1 minute";
+  }
+  try { localStorage.setItem("otakuLang", state.lang); } catch (e) {}
+  rendreFonds();
+  rendreStickers();
+  rendreAmbiances();
+  marquerCouleur();
+  appliquerAmbiance();
+}
+
+/* ============ COULEURS ============ */
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function luminance(hex) {
+  const [r, g, b] = hexToRgb(hex);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b; // 0..255
+}
+function texteSur(hex) { return luminance(hex) > 150 ? "#08080c" : "#ffffff"; }
+
+function appliquerCouleur(hex) {
+  state.accent = hex;
+  const r = document.documentElement.style;
+  const [red, green, blue] = hexToRgb(hex);
+  r.setProperty("--accent", hex);
+  // Le texte accentué doit rester lisible sur le voile sombre
+  const texte = luminance(hex) > 105 ? hex : melanger(hex, "#ffffff", 0.45);
+  r.setProperty("--accent-text", texte);
+  r.setProperty("--ink", texteSur(hex));
+  r.setProperty("--accent-soft", melanger(hex, "#ffffff", 0.45));
+  r.setProperty("--accent-light", melanger(hex, "#ffffff", 0.3));
+  // Transparences prêtes à l'emploi (html2canvas ne lit pas color-mix)
+  [12, 14, 22, 25, 30, 40, 45, 55, 60, 70].forEach((p) => {
+    r.setProperty("--accent-" + p, "rgba(" + red + "," + green + "," + blue + "," + (p / 100) + ")");
+  });
+  marquerCouleur();
+  dessinerSticker();
+}
+function melanger(a, b, p) {
+  const [r1, g1, b1] = hexToRgb(a), [r2, g2, b2] = hexToRgb(b);
+  const c = (x, y) => Math.round(x + (y - x) * p).toString(16).padStart(2, "0");
+  return "#" + c(r1, r2) + c(g1, g2) + c(b1, b2);
+}
+function marquerCouleur() {
+  document.querySelectorAll(".swatch").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.color === state.accent));
+  });
+}
+
+/* ============ AUTOCOLLANTS ============ */
+function rendreStickers() {
+  const wrap = $("#stickers");
+  wrap.innerHTML = "";
+
+  const none = document.createElement("button");
+  none.type = "button";
+  none.className = "sticker-opt";
+  none.dataset.id = "";
+  none.setAttribute("aria-pressed", String(!state.sticker));
+  none.setAttribute("aria-label", t("stickerNone"));
+  none.innerHTML = "<span class='none' aria-hidden='true'>—</span>";
+  none.addEventListener("click", () => choisirSticker(""));
+  wrap.appendChild(none);
+
+  // Les chibis qui vont avec l'animé choisi passent devant.
+  const pref = chibisConseilles();
+  const rang = (id) => { const i = pref.indexOf(id); return i < 0 ? 99 : i; };
+  [...STICKERS].sort((x, y) => rang(x.id) - rang(y.id)).forEach((s) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sticker-opt";
+    b.dataset.id = s.id;
+    b.setAttribute("aria-pressed", String(state.sticker === s.id));
+    const locked = !state.lifetime;
+    if (locked) b.dataset.locked = "1";
+    b.setAttribute("aria-label", s.name[state.lang] + (locked ? " (premium)" : ""));
+    b.innerHTML = s.svg(state.accent);
+    b.addEventListener("click", () => choisirSticker(s.id));
+    wrap.appendChild(b);
+  });
+
+  const pos = $("#stickerPos");
+  pos.hidden = !state.sticker;
+  pos.querySelectorAll("button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.pos === state.stickerPos));
+  });
+}
+
+function choisirSticker(id) {
+  if (id && !state.lifetime) {
+    montrerNotice(t("stickerLocked"), true);
+    document.getElementById("lifetime").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  state.sticker = id || "";
+  rendreStickers();
+  dessinerSticker();
+}
+
+function placerSticker(pos) {
+  state.stickerPos = pos;
+  rendreStickers();
+  dessinerSticker();
+}
+
+function dessinerSticker() {
+  const el = $("#carteSticker");
+  const s = STICKERS.find((x) => x.id === state.sticker);
+  if (!s) { el.hidden = true; el.innerHTML = ""; return; }
+  el.dataset.pos = state.stickerPos;
+  el.innerHTML = s.svg(state.accent);
+  el.hidden = false;
+}
+
+/* ============ AMBIANCES D'ANIMÉ ============ */
+function normaliser(txt) {
+  return String(txt || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Score court : l'animé pèse le plus, le personnage et le type affinent.
+function choisirAmbiance(anime, perso, type) {
+  const a = normaliser(anime), p = normaliser(perso), ty = normaliser(type);
+  let best = null, bestScore = 0;
+  AMBIANCES.forEach((amb) => {
+    if (!amb.match.length) return;
+    let score = 0;
+    amb.match.forEach((m) => {
+      const mm = normaliser(m);
+      if (a.includes(mm)) score += 6;
+      if (p.includes(mm)) score += 2;
+    });
+    (amb.chars || []).forEach((c) => { if (p.includes(normaliser(c))) score += 3; });
+    if ((amb.genres || []).includes(ty)) score += 1;
+    if (score > bestScore) { bestScore = score; best = amb; }
+  });
+  return best || AMBIANCES[AMBIANCES.length - 1];
+}
+
+function ambianceActive() {
+  if (!state.lifetime) return null;
+  if (state.ambiance === "none") return null;
+  if (state.ambiance && state.ambiance !== "auto") return AMBIANCES.find((x) => x.id === state.ambiance) || null;
+  return choisirAmbiance($("#anime").value, $("#perso").value, $("#type").value);
+}
+
+function chibisConseilles() {
+  const amb = ambianceActive();
+  return amb && amb.chibis ? amb.chibis : [];
+}
+
+function appliquerAmbiance() {
+  const amb = ambianceActive();
+  const root = document.documentElement;
+  const page = $("#pageAmb");
+  const carte = $("#carteAmb");
+  const sub = $("#cardSub");
+
+  if (!amb) {
+    root.style.removeProperty("--amb-1");
+    root.style.removeProperty("--amb-2");
+    page.style.backgroundImage = "none";
+    carte.style.backgroundImage = "none";
+    if (sub) sub.textContent = t("cardSub");
+    return;
+  }
+  root.style.setProperty("--amb-1", amb.bg[0]);
+  root.style.setProperty("--amb-2", amb.bg[1]);
+  page.style.backgroundImage = "url('" + amb.motif + "')";
+  carte.style.backgroundImage = "url('" + amb.motif + "'), linear-gradient(160deg, " + amb.bg[0] + ", " + amb.bg[1] + ")";
+  if (sub) sub.textContent = amb.name + " · " + amb.line[state.lang];
+}
+
+function rendreAmbiances() {
+  const sel = $("#ambiance");
+  if (!sel) return;
+  sel.innerHTML = "";
+  const add = (v, label) => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = label;
+    sel.appendChild(o);
+  };
+  add("auto", t("ambAuto"));
+  add("none", t("ambNone"));
+  AMBIANCES.forEach((a) => add(a.id, a.name));
+  sel.value = state.ambiance;
+  sel.disabled = !state.lifetime;
+  $("#ambHint").textContent = state.lifetime ? t("ambHint") : t("ambLocked");
+}
+
+/* ============ FONDS ============ */
+function rendreFonds() {
+  const wrap = $("#bgs");
+  wrap.innerHTML = "";
+  const none = document.createElement("button");
+  none.type = "button";
+  none.className = "bg-opt";
+  none.style.background = "linear-gradient(150deg,#171a2b,#0a0c14)";
+  none.setAttribute("aria-label", t("labelBg"));
+  none.dataset.id = "";
+  none.innerHTML = "<span>" + (state.lang === "ar" ? "بدون" : "—") + "</span>";
+  none.addEventListener("click", () => choisirFond(""));
+  wrap.appendChild(none);
+
+  FONDS.forEach((f) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "bg-opt";
+    b.style.backgroundImage = "url('" + (f.thumb || f.file) + "')";
+    b.dataset.id = f.id;
+    b.setAttribute("aria-pressed", String(state.fond === f.id));
+    const locked = f.premium && !state.lifetime;
+    if (locked) b.dataset.locked = "1";
+    b.setAttribute("aria-label", f.name[state.lang] + (locked ? " (premium)" : "") + (f.credit ? " — " + f.credit : ""));
+    b.innerHTML = "<span>" + f.name[state.lang] + "</span>";
+    b.addEventListener("click", () => choisirFond(f.id));
+    wrap.appendChild(b);
+  });
+}
+
+function choisirFond(id) {
+  const f = FONDS.find((x) => x.id === id);
+  if (f && f.premium && !state.lifetime) {
+    montrerNotice(t("premiumLocked"), true);
+    document.getElementById("lifetime").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  state.fond = id || "";
+  appliquerFond();
+  document.querySelectorAll(".bg-opt").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.id === state.fond));
+  });
+}
+function appliquerFond() {
+  const carte = $("#carte");
+  const el = $("#carteBg");
+  const f = FONDS.find((x) => x.id === state.fond);
+
+  if (!f) {
+    carte.style.setProperty("--bg", "linear-gradient(150deg,#171a2b,#0a0c14)");
+    el.style.backgroundImage = "linear-gradient(150deg,#171a2b,#0a0c14)";
+    return;
   }
 
-  /* Assurer que le body ait assez de padding en bas pour mobile */
-  body {
-    padding-bottom: 120px; /* ajuste si nécessaire */
+  // Affichage immédiat de l'image (SVG vectoriel ou photo JPEG)
+  const url = "url('" + f.file + "')";
+  carte.style.setProperty("--bg", url);
+  el.style.backgroundImage = url;
+
+  // Version image (bitmap) réservée à l'export : le rendu est identique à l'écran
+  const img = new Image();
+  img.onload = () => {
+    if (state.fond !== f.id) return;
+    const cv = document.createElement("canvas");
+    cv.width = 1320;
+    cv.height = 860;
+    const ctx = cv.getContext("2d");
+    const s = Math.max(cv.width / img.width, cv.height / img.height);
+    const w = img.width * s;
+    const h = img.height * s;
+    ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+    el.style.backgroundImage = "url('" + cv.toDataURL("image/jpeg", 0.9) + "')";
+  };
+  img.src = f.file;
+}
+
+/* ============ ACCÈS À VIE ============ */
+async function sha256(txt) {
+  const data = new TextEncoder().encode(String(txt).trim().toUpperCase().replace(/\s+/g, ""));
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+window.otakuHash = async (code) => console.log(await sha256(code));
+
+function activerLifetime(silencieux) {
+  state.lifetime = true;
+  document.body.classList.add("lifetime");
+  $("#lifetimeStatus").classList.add("show");
+  const btn = $("#chariowBtn");
+  if (btn) btn.hidden = true;
+  $("#payNote").hidden = true;
+  $("#codeForm").hidden = true;
+  $("#codeDivider").hidden = true;
+  try { localStorage.setItem(LS_KEY, "1"); } catch (e) {}
+  rendreFonds();
+  rendreStickers();
+  rendreAmbiances();
+  appliquerAmbiance();
+  if (!silencieux) montrerNotice(t("codeOk"), false);
+}
+
+async function essayerCode(code) {
+  if (!code || !code.trim()) return false;
+  const h = await sha256(code);
+  if (LIFETIME_CODE_HASHES.includes(h)) {
+    activerLifetime(false);
+    return true;
   }
-</style>
-  <p>© 2025 GANDXO. Tous droits réservés.</p>
+  montrerNotice(t("codeBad"), true);
+  return false;
+}
+
+/* ============ AVIS ============ */
+let noticeTimer = null;
+function montrerNotice(msg, erreur) {
+  const n = $("#notice");
+  n.textContent = msg;
+  n.style.borderColor = erreur ? "#6b2b2b" : "#2b5c48";
+  n.style.background = erreur ? "#2a1114" : "#0d2119";
+  n.style.color = erreur ? "#ffb3b3" : "#9df3c8";
+  n.classList.add("show");
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => n.classList.remove("show"), 4200);
+}
+
+/* ============ RECADRAGE ============ */
+const crop = { img: null, scale: 1, base: 1, ox: 0, oy: 0, dragging: false, lx: 0, ly: 0 };
+const CW = 300, CH = 340; // taille d'affichage du cadre
+
+function ouvrirCrop() {
+  const file = $("#photo").files[0];
+  if (!file) { montrerNotice(t("errPhoto"), true); return; }
+  if (!file.type.startsWith("image/")) { montrerNotice(t("errPhoto"), true); return; }
+
+  const img = new Image();
+  img.onload = () => {
+    crop.img = img;
+    crop.base = Math.max(CW / img.width, CH / img.height);
+    crop.scale = 1;
+    crop.ox = 0; crop.oy = 0;
+    $("#cropZoom").value = 1;
+    $("#cropModal").classList.add("open");
+    dessinerCrop();
+  };
+  img.onerror = () => montrerNotice(t("errPhoto"), true);
+  const url = URL.createObjectURL(file);
+  img.src = url;
+}
+
+function dessinerCrop() {
+  const cv = $("#cropCanvas");
+  const ctx = cv.getContext("2d");
+  cv.width = CW; cv.height = CH;
+  ctx.clearRect(0, 0, CW, CH);
+  if (!crop.img) return;
+  const w = crop.img.width * crop.base * crop.scale;
+  const h = crop.img.height * crop.base * crop.scale;
+  clampCrop(w, h);
+  ctx.drawImage(crop.img, (CW - w) / 2 + crop.ox, (CH - h) / 2 + crop.oy, w, h);
+}
+
+function clampCrop(w, h) {
+  const mx = Math.max(0, (w - CW) / 2);
+  const my = Math.max(0, (h - CH) / 2);
+  crop.ox = Math.min(mx, Math.max(-mx, crop.ox));
+  crop.oy = Math.min(my, Math.max(-my, crop.oy));
+}
+
+function sauverCrop() {
+  if (!crop.img) return;
+  const OUT_W = 600, OUT_H = 680; // 2x la zone de la carte
+  const k = OUT_W / CW;
+  const cv = document.createElement("canvas");
+  cv.width = OUT_W; cv.height = OUT_H;
+  const ctx = cv.getContext("2d");
+  const w = crop.img.width * crop.base * crop.scale * k;
+  const h = crop.img.height * crop.base * crop.scale * k;
+  ctx.drawImage(crop.img, (OUT_W - w) / 2 + crop.ox * k, (OUT_H - h) / 2 + crop.oy * k, w, h);
+  state.photo = cv.toDataURL("image/jpeg", 0.92);
+  $("#imagePreview").src = state.photo;
+  fermerCrop();
+  montrerNotice(t("cropped"), false);
+}
+
+function fermerCrop() {
+  $("#cropModal").classList.remove("open");
+  crop.dragging = false;
+}
+
+/* ============ GÉNÉRATION ============ */
+// Le lien saisi devient un vrai code QR, dessiné sur la carte.
+function lireLien(brut) {
+  const v = String(brut || "").trim();
+  if (!v) return "";
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^[\w-]+(\.[\w-]+)+/.test(v)) return "https://" + v;
+  // un simple nom de compte : on suppose Instagram
+  return "https://instagram.com/" + v.replace(/^@/, "");
+}
+
+function dessinerQR(lien) {
+  const cv = $("#qr");
+  if (!cv) return;
+  cv.hidden = true;
+  if (!lien || typeof qrcode !== "function") return;
+  let modele;
+  try {
+    modele = qrcode(0, "M");
+    modele.addData(lien);
+    modele.make();
+  } catch (err) { return; }
+  const n = modele.getModuleCount();
+  const S = cv.width;
+  const calme = 2;                       // marge blanche : 2 modules
+  const cellule = Math.floor(S / (n + calme * 2));
+  if (cellule < 1) return;
+  const bord = Math.floor((S - cellule * (n + calme * 2)) / 2);
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, S, S);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, S, S);
+  ctx.fillStyle = "#08080e";
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (modele.isDark(r, c)) {
+        ctx.fillRect(bord + (c + calme) * cellule, bord + (r + calme) * cellule, cellule, cellule);
+      }
+    }
+  }
+  cv.hidden = false;
+}
+
+// La signature est déduite du nom : chaque nom a son inclinaison et sa taille.
+function signer(nomComplet) {
+  const el = $("#outSign");
+  el.textContent = nomComplet;
+  let h = 0;
+  for (let i = 0; i < nomComplet.length; i++) h = (h * 31 + nomComplet.charCodeAt(i)) >>> 0;
+  const inclinaison = ((h % 44) / 10 - 2.6).toFixed(2);   // -2.6° à 1.7°
+  const penche = ((h >>> 6) % 5) - 2;                      // -2 à 2
+  const espace = (((h >>> 11) % 3) - 1) * 0.012;            // -0.012 à 0.024 em
+  el.style.transform = "rotate(" + inclinaison + "deg) skewX(" + penche + "deg)";
+  el.style.letterSpacing = espace.toFixed(3) + "em";
+}
+
+function genererCarte(e) {
+  if (e) e.preventDefault();
+  const form = $("#otakuForm");
+
+  const prenom = $("#prenom").value.trim();
+  const nom = $("#nom").value.trim();
+  const perso = $("#perso").value.trim();
+  const anime = $("#anime").value.trim();
+  const rang = $("#rang").value.trim();
+
+  if (!prenom || !nom || !perso || !anime || !rang) {
+    montrerNotice(t("errRequired"), true);
+    if (!form.checkValidity()) form.reportValidity();
+    const vide = !prenom ? "#prenom" : !nom ? "#nom" : !perso ? "#perso" : !anime ? "#anime" : "#rang";
+    $(vide).focus();
+    return;
+  }
+
+  const id = String(Math.floor(10000000 + Math.random() * 90000000));
+  const idTxt = id.slice(0, 4) + " " + id.slice(4);
+  $("#serie").textContent = idTxt;
+  $("#codeText").textContent = "N° " + idTxt;
+  $("#outName").textContent = prenom + " " + nom;
+  $("#outNom").textContent = nom;
+  $("#outPrenom").textContent = prenom;
+  signer(prenom + " " + nom);
+  $("#outRang").textContent = rang;
+  $("#outType").textContent = $("#type").value;
+  $("#outPerso").textContent = perso;
+  $("#outAnime").textContent = anime;
+
+  const citation = $("#citation").value.trim();
+  const q = $("#outCitation");
+  if (citation) { q.textContent = "« " + citation + " »"; q.hidden = false; }
+  else { q.hidden = true; }
+
+  if (state.photo) $("#imagePreview").src = state.photo;
+  $("#imagePreview").alt = "Photo de " + prenom + " " + nom;
+
+  appliquerFond();
+  appliquerCouleur(state.accent);
+  appliquerAmbiance();
+  rendreStickers();
+  dessinerSticker();
+
+  const lien = lireLien($("#lien").value);
+  state.lien = lien;
+  dessinerQR(lien);
+
+  const carte = $("#carte");
+  carte.dataset.empty = "0";
+  carte.style.animation = "none";
+  void carte.offsetWidth;
+  carte.style.animation = "cardIn .5s ease both";
+
+  state.generated = true;
+  const dl = $("#downloadBtn");
+  dl.disabled = false;
+
+  if (window.innerWidth < 900) {
+    carte.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+/* ============ TÉLÉCHARGEMENT ============ */
+let html2canvasPromise = null;
+function chargerHtml2canvas() {
+  if (window.html2canvas) return Promise.resolve(window.html2canvas);
+  if (html2canvasPromise) return html2canvasPromise;
+  html2canvasPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+    s.async = true;
+    s.onload = () => (window.html2canvas ? resolve(window.html2canvas) : reject(new Error("missing")));
+    s.onerror = () => reject(new Error("load"));
+    document.head.appendChild(s);
+  });
+  return html2canvasPromise;
+}
+
+async function telecharger() {
+  if (!state.generated) return;
+  const btn = $("#downloadBtn");
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "…";
+  try {
+    const h2c = await chargerHtml2canvas();
+    await document.fonts.ready;
+
+    // On capture toujours à 660 px de large (1320 px en sortie),
+    // même si l'écran est petit.
+    const wrap = $(".carte-wrap");
+    const carte = $("#carte");
+    const memo = wrap.getAttribute("style") || "";
+    const memoAnim = carte.style.animation;
+    wrap.style.cssText += ";width:660px;max-width:660px;";
+    carte.style.animation = "none";
+
+    let canvas;
+    try {
+      canvas = await h2c(carte, {
+        backgroundColor: null,
+        scale: 2,
+        useCORS: true,
+        logging: false
+      });
+    } finally {
+      wrap.setAttribute("style", memo);
+      carte.style.animation = memoAnim;
+    }
+    const nom = ($("#prenom").value + "-" + $("#nom").value)
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const a = document.createElement("a");
+    a.download = "carte-otaku-" + (nom || "gandxo") + ".png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  } catch (err) {
+    montrerNotice(t("errSave"), true);
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+/* ============ INIT ============ */
+function init() {
+  // année
+  $("#year").textContent = new Date().getFullYear();
+
+  // langue
+  let langue = "fr";
+  try { langue = localStorage.getItem("otakuLang") || "fr"; } catch (e) {}
+  if (!TRAD[langue]) langue = "fr";
+
+  // couleur
+  const sw = $("#swatches");
+  COULEURS.forEach(([hex, nom]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch";
+    b.style.background = hex;
+    b.style.color = hex;
+    b.dataset.color = hex;
+    b.title = nom;
+    b.setAttribute("aria-label", nom);
+    b.addEventListener("click", () => appliquerCouleur(hex));
+    sw.appendChild(b);
+  });
+
+  // État accès à vie
+  try { state.lifetime = localStorage.getItem(LS_KEY) === "1"; } catch (e) {}
+  if (state.lifetime) activerLifetime(true);
+
+  // Bouton Chariow : visible seulement si le lien est rempli
+  if (CHARIOW_URL) {
+    const btn = $("#chariowBtn");
+    btn.href = CHARIOW_URL;
+    btn.hidden = false;
+    $("#payNote").hidden = false;
+  }
+
+  // Langue choisie (après rendu des fonds, qui l'utilise)
+  const sel = $("#langSel");
+  sel.value = langue;
+  sel.addEventListener("change", () => appliquerLangue(sel.value));
+  appliquerLangue(langue);
+  appliquerCouleur(state.accent);
+  appliquerFond();
+  rendreAmbiances();
+  appliquerAmbiance();
+
+  // Ambiance réservée à l'accès à vie
+  $("#ambiance").addEventListener("change", () => {
+    if (!state.lifetime) { montrerNotice(t("ambLocked"), true); rendreAmbiances(); return; }
+    state.ambiance = $("#ambiance").value;
+    appliquerAmbiance();
+    rendreStickers();
+  });
+  ["anime", "perso", "type"].forEach((id) => {
+    const maj = () => {
+      if (state.ambiance !== "auto") return;
+      appliquerAmbiance();
+      rendreStickers();
+    };
+    $("#" + id).addEventListener("input", maj);
+    $("#" + id).addEventListener("change", maj);
+  });
+
+  // Formulaire
+  $("#otakuForm").addEventListener("submit", genererCarte);
+
+  // Le code QR suit le lien dès que la carte est générée
+  $("#lien").addEventListener("input", () => {
+    state.lien = lireLien($("#lien").value);
+    if (state.generated) dessinerQR(state.lien);
+  });
+  $("#downloadBtn").addEventListener("click", telecharger);
+
+  $("#resetBtn").addEventListener("click", () => {
+    $("#otakuForm").reset();
+    state.photo = null;
+    state.generated = false;
+    $("#downloadBtn").disabled = true;
+    $("#outName").textContent = "Prénom Nom";
+    $("#outNom").textContent = "Nom";
+    $("#outPrenom").textContent = "Prénom";
+    signer("Prénom Nom");
+    $("#serie").textContent = "0000 0000";
+    $("#codeText").textContent = "N° 0000 0000";
+    $("#outType").textContent = "Shonen";
+    $("#outRang").textContent = "Rang";
+    $("#outPerso").textContent = "—";
+    $("#outAnime").textContent = "—";
+    $("#outCitation").hidden = true;
+    $("#carte").dataset.empty = "1";
+    $("#imagePreview").src = PHOTO_VIDE;
+    state.lien = "";
+    dessinerQR("");
+    state.sticker = "";
+    state.stickerPos = "br";
+    appliquerCouleur("#00e6e6");
+    state.ambiance = "auto";
+    rendreAmbiances();
+    appliquerAmbiance();
+    rendreStickers();
+  });
+
+  // Autocollants : place choisie
+  $("#stickerPos").querySelectorAll("button").forEach((b) => {
+    b.addEventListener("click", () => placerSticker(b.dataset.pos));
+  });
+
+  // Recadrage
+  $("#cropBtn").addEventListener("click", ouvrirCrop);
+  $("#cropCancel").addEventListener("click", fermerCrop);
+  $("#cropSave").addEventListener("click", sauverCrop);
+  $("#cropZoom").addEventListener("input", (e) => {
+    const centre = 1; // point de zoom : centre du cadre
+    crop.scale = parseFloat(e.target.value) * centre;
+    dessinerCrop();
+  });
+
+  const view = $("#cropView");
+  view.addEventListener("pointerdown", (ev) => {
+    crop.dragging = true; crop.lx = ev.clientX; crop.ly = ev.clientY;
+    view.setPointerCapture(ev.pointerId);
+  });
+  view.addEventListener("pointermove", (ev) => {
+    if (!crop.dragging) return;
+    const r = view.getBoundingClientRect();
+    const k = CW / r.width;
+    crop.ox += (ev.clientX - crop.lx) * k;
+    crop.oy += (ev.clientY - crop.ly) * k;
+    crop.lx = ev.clientX; crop.ly = ev.clientY;
+    dessinerCrop();
+  });
+  view.addEventListener("pointerup", () => { crop.dragging = false; });
+  view.addEventListener("pointercancel", () => { crop.dragging = false; });
+  view.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    const z = $("#cropZoom");
+    const next = Math.min(3, Math.max(1, parseFloat(z.value) + (ev.deltaY < 0 ? 0.06 : -0.06)));
+    z.value = next;
+    crop.scale = next;
+    dessinerCrop();
+  }, { passive: false });
+
+  // Chariow / code
+  $("#codeForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    await essayerCode($("#codeInput").value);
+  });
+
+  // Code dans l'URL (?code=...)
+  const params = new URLSearchParams(location.search);
+  if (params.get("code")) {
+    essayerCode(params.get("code"));
+    params.delete("code");
+    const q = params.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
+
+  // Accessibilité : fermer la fenêtre de recadrage avec Échap
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && $("#cropModal").classList.contains("open")) fermerCrop();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
 </html>

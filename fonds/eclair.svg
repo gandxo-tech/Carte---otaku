@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0418"/>
+      <stop offset=".45" stop-color="#2a1050"/>
+      <stop offset=".75" stop-color="#4a1668"/>
+      <stop offset="1" stop-color="#08030f"/>
+    </linearGradient>
+    <radialGradient id="flash" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#a99bff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7a5cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9db4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#sky)"/>
+  <circle cx="620" cy="230" r="380" fill="url(#flash)" opacity=".8"/>
+  <g fill="#140926" opacity=".9">
+    <ellipse cx="250" cy="150" rx="260" ry="80"/>
+    <ellipse cx="520" cy="110" rx="230" ry="70"/>
+    <ellipse cx="820" cy="140" rx="250" ry="76"/>
+    <ellipse cx="1080" cy="180" rx="220" ry="66"/>
+  </g>
+  <g fill="#2a1040" opacity=".85">
+    <ellipse cx="380" cy="250" rx="280" ry="70"/>
+    <ellipse cx="900" cy="260" rx="260" ry="64"/>
+  </g>
+  <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+  <path d="M640 130l-52 168h86l-70 152 190-224h-96l64-96z" fill="#ffffff" opacity=".5" filter="url(#glow)"/>
+  <path d="M640 130l-52 168h86l-70 152 190-224h-96l64-96z" fill="url(#bolt)" opacity=".95"/>
+  <path d="M640 130l-52 168h86l-70 152 190-224h-96l64-96z" fill="#ffffff" opacity=".5"/>
+  <path d="M300 210l-34 110h56l-44 96 118-142h-62l42-64z" fill="#ffffff" opacity=".55" filter="url(#glow)"/>
+  <path d="M980 300l-30 96h50l-40 84 104-126h-56l38-54z" fill="#dbe4ff" opacity=".35"/>
+  <g stroke="#cfd8ff" stroke-opacity=".22" stroke-width="2">
+    <path d="M120 470 60 750M240 470 200 750M360 470 320 750M480 470 460 750M600 470 580 750M720 470 700 750M840 470 840 750M960 470 980 750M1080 470 1100 750"/>
+  </g>
+  <path fill="#050110" d="M0 660h1200v90H0z"/>
+  <path fill="#0b0318" d="M0 640 90 600l70 30 90-20 80 40 90-30 100 40 90-20 80 30 100-40 90 30 90-20 80 40 90-20 80 20 70-30 70 40v40H0z" opacity=".8"/>
+</svg>

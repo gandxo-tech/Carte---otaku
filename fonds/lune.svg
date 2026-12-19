@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04081a"/>
+      <stop offset=".6" stop-color="#0d1d3d"/>
+      <stop offset="1" stop-color="#03060f"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#7fc8e8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7fc8e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dcefff"/>
+    </linearGradient>
+    <linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12294a"/><stop offset="1" stop-color="#050b18"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd6ee" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#9fd6ee" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#sky)"/>
+  <circle cx="820" cy="215" r="330" fill="url(#moonGlow)"/>
+  <circle cx="820" cy="215" r="112" fill="url(#moon)"/>
+  <g fill="#a9c4d8" opacity=".45">
+    <circle cx="790" cy="190" r="16"/><circle cx="852" cy="235" r="11"/>
+    <circle cx="812" cy="258" r="8"/><circle cx="872" cy="186" r="7"/>
+    <circle cx="783" cy="232" r="6"/>
+  </g>
+  <g fill="#dff2ff">
+    <circle cx="160" cy="120" r="2.6"/><circle cx="300" cy="80" r="2"/>
+    <circle cx="470" cy="150" r="2.4"/><circle cx="620" cy="90" r="2"/>
+    <circle cx="1010" cy="110" r="2.6"/><circle cx="1120" cy="200" r="2"/>
+    <circle cx="240" cy="260" r="1.8"/><circle cx="560" cy="240" r="1.8"/>
+    <circle cx="1060" cy="330" r="2"/><circle cx="380" cy="330" r="1.6"/>
+    <circle cx="700" cy="160" r="1.6"/><circle cx="930" cy="60" r="2"/>
+  </g>
+  <path fill="url(#mt1)" d="M0 560 150 420l120 90 110-130 140 160 90-60 120 110 130-150 140 150 100-70 80 60v170H0z"/>
+  <path fill="#040914" d="M0 640 200 540l150 90 160-110 170 120 130-70 180 100 210-90v170H0z"/>
+  <rect y="520" width="1200" height="90" fill="url(#mist)"/>
+  <rect y="600" width="1200" height="80" fill="url(#mist)" opacity=".7"/>
+</svg>

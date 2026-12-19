@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07020f"/>
+      <stop offset=".52" stop-color="#1e0736"/>
+      <stop offset="1" stop-color="#04010a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff2d95" stop-opacity=".8"/>
+      <stop offset=".45" stop-color="#a11bff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#a11bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#sky)"/>
+  <circle cx="830" cy="210" r="430" fill="url(#glow)"/>
+  <circle cx="240" cy="330" r="300" fill="url(#glow2)"/>
+  <path fill="#06020e" d="M0 520h60v-100h40v40h55v-150h65v190h40v-70h60v40h70v-130h50v100h65v-45h70v70h55v-170h60v170h60v-80h70v45h60v-70h70v175h60v-60h45v185H0z"/>
+  <g fill="#00e5ff" opacity=".5">
+    <rect x="105" y="455" width="9" height="9"/><rect x="125" y="480" width="9" height="9"/>
+    <rect x="300" y="400" width="9" height="9"/><rect x="330" y="430" width="9" height="9"/>
+    <rect x="345" y="470" width="9" height="9"/>
+    <rect x="520" y="430" width="9" height="9"/><rect x="550" y="465" width="9" height="9"/>
+    <rect x="700" y="380" width="9" height="9"/><rect x="730" y="415" width="9" height="9"/>
+    <rect x="760" y="450" width="9" height="9"/>
+    <rect x="930" y="445" width="9" height="9"/><rect x="960" y="480" width="9" height="9"/>
+    <rect x="1080" y="420" width="9" height="9"/>
+  </g>
+  <g fill="#ff2d95" opacity=".45">
+    <rect x="150" y="470" width="9" height="9"/><rect x="615" y="455" width="9" height="9"/>
+    <rect x="800" y="440" width="9" height="9"/><rect x="1010" y="465" width="9" height="9"/>
+  </g>
+  <g stroke="#00e5ff" stroke-opacity=".38" fill="none" stroke-width="1.6">
+    <path d="M0 750 600 520M150 750 600 520M300 750 600 520M450 750 600 520M750 750 600 520M900 750 600 520M1050 750 600 520M1200 750 600 520"/>
+    <path d="M0 570h1200M0 612h1200M0 665h1200M0 720h1200" stroke-opacity=".16"/>
+  </g>
+  <rect y="519" width="1200" height="2.5" fill="#00e5ff" opacity=".55"/>
+</svg>
